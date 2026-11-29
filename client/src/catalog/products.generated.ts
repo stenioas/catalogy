@@ -781,7 +781,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 299.9,
             "listPrice": 399.9,
             "mainImage": "aimimo-design-daytona-8.webp"
@@ -7606,7 +7606,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 79.9,
             "listPrice": 109.9,
             "mainImage": "skmei-1628-8.webp"
