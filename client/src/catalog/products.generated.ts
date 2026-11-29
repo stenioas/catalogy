@@ -9123,7 +9123,7 @@ export const labels: Label[] = [
     "id": "black-friday",
     "enabled": true,
     "type": "campaign",
-    "text": "Aproveite a Black Friday até 27/11 às 23:59",
+    "text": "Aproveite a Black Friday até 03/12 às 23:59",
     "shortText": "Black Friday",
     "icon": "TicketPercent",
     "background": "#000000",
