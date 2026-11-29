@@ -123,7 +123,7 @@ function ProductIdentity({
   condition: ReactNode
   variants: ReactNode
 }) {
-  return <div data-testid="watch-identity" className="flex w-full min-w-0 flex-col items-start gap-0.5 max-md:contents md:gap-2">
+  return <div data-testid="watch-identity" className="flex w-full min-w-0 flex-col items-start gap-0.5 max-md:contents max-[920px]:order-2 max-[920px]:mt-3 md:gap-2">
     <ProductTitle title={title} />
     {variants ?? (
       <div data-testid="watch-metadata" className="max-md:order-3 max-md:mt-2">
@@ -273,7 +273,7 @@ function WatchColumn({
     observations={observations}
     productSpecifications={productSpecifications}
     listingSpecifications={listingSpecifications}
-    className="max-md:order-8 max-md:mt-8"
+    className="max-md:order-8 max-md:mt-8 max-[920px]:order-8 max-[920px]:mt-8"
   />
   const condition = (
     <ProductConditionLine
@@ -332,13 +332,13 @@ function WatchColumn({
           </div>
         </div>
       ) : (
-        <div className="flex w-full min-w-0 flex-col gap-8 max-md:gap-0">
+        <div className="flex w-full min-w-0 flex-col gap-8 max-md:gap-0 max-[920px]:gap-0">
           <div data-testid="watch-intro" className="contents">
             {identity}
-            <div className="max-md:order-1 md:contents">{media}</div>
-            <div className="max-md:order-4 max-md:mt-3 md:contents">{commerce}</div>
+            <div className="order-1 max-md:order-1">{media}</div>
+            <div className="order-4 mt-3 max-md:order-4 max-md:mt-3">{commerce}</div>
           </div>
-          <TextSection className="max-md:order-7 max-md:mt-8" title="Descrição" value={description} />
+          <TextSection className="order-7 mt-8 max-md:order-7 max-md:mt-8" title="Descrição" value={description} />
           {details}
         </div>
       )
