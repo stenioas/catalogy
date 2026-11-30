@@ -1844,7 +1844,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 119.9,
             "listPrice": 149.9,
             "mainImage": "curren-8106-6.webp"
@@ -5541,7 +5541,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 129.9,
             "listPrice": 184.9,
             "mainImage": "poedagar-682-8.webp"
@@ -6336,7 +6336,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 129.9,
             "listPrice": 169.9,
             "mainImage": "poedagar-910-7.webp"
@@ -6404,7 +6404,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 144.9,
             "listPrice": 184.9,
             "mainImage": "poedagar-910-12.webp"
@@ -6589,7 +6589,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 124.9,
             "listPrice": 174.9,
             "mainImage": "poedagar-970s-wh-17.webp"
@@ -8928,7 +8928,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 79.9,
             "listPrice": 104.9,
             "mainImage": "tpw-k7101-12.webp"
