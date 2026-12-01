@@ -3041,7 +3041,7 @@ export const products: Product[] = [
   },
   {
     "slug": "curren-9093",
-    "title": "Relógio Curren Feminino Casual",
+    "title": "Curren Feminino Casual",
     "description": "Relógio feminino de estilo casual com caixa retangular, movimento de quartzo e exibição analógica. Possui caixa em liga metálica, pulseira de aço inoxidável e vidro Hardlex. Fornecido sem caixa de presente.",
     "audience": "female",
     "axes": [
@@ -5342,7 +5342,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 29.9,
+            "price": 24.9,
             "listPrice": 39.9,
             "mainImage": "pochete-nylon-ajustavel-7.webp"
           },
@@ -5355,7 +5355,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 29.9,
+            "price": 24.9,
             "listPrice": 39.9,
             "mainImage": "pochete-nylon-ajustavel-8.webp"
           },
@@ -5368,7 +5368,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 29.9,
+            "price": 24.9,
             "listPrice": 39.9,
             "mainImage": "pochete-nylon-ajustavel-9.webp"
           }
@@ -6592,7 +6592,7 @@ export const products: Product[] = [
             "availabilityStatus": "available",
             "price": 124.9,
             "listPrice": 174.9,
-            "mainImage": "poedagar-970s-wh-17.webp"
+            "mainImage": "poedagar-970s-wh-1.webp"
           },
           {
             "axes": [
