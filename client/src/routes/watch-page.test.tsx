@@ -1314,7 +1314,7 @@ describe('WatchPage (CAT-57–CAT-69, CAT-87, CAT-88)', () => {
     const axes = screen.getByTestId('axis-selectors')
     expect(consult.textContent).toBe(ON_ORDER_PRICE_NOTE)
     expect(screen.queryByTestId('offer-row')).toBeNull()
-    expect(screen.queryByTestId('campaign-stripe')).toBeNull()
+    expect(screen.getByTestId('campaign-stripe').textContent).toBe('Black Friday')
     expect(screen.queryByTestId('price-block')).toBeNull()
     expect(screen.queryByTestId('price-pix')).toBeNull()
     expect(screen.queryByTestId('price-installments')).toBeNull()
@@ -1359,7 +1359,7 @@ describe('WatchPage (CAT-57–CAT-69, CAT-87, CAT-88)', () => {
     expect(screen.getByTestId('availability-badge').textContent).toBe('Indisponível')
     expect(screen.getByTestId('consult-label').textContent).toBe(ON_ORDER_PRICE_NOTE)
     expect(screen.queryByTestId('offer-row')).toBeNull()
-    expect(screen.queryByTestId('campaign-stripe')).toBeNull()
+    expect(screen.getByTestId('campaign-stripe').textContent).toBe('Black Friday')
     expect(screen.queryByTestId('price-block')).toBeNull()
     expect(screen.queryByTestId('price-pix')).toBeNull()
     expect(screen.queryByTestId('price-installments')).toBeNull()
@@ -1716,7 +1716,7 @@ describe('WatchPage (CAT-57–CAT-69, CAT-87, CAT-88)', () => {
       expect(within(bar).queryByText('Black Friday')).toBeNull()
     })
 
-    it('LBL-34: on_order omits the stripe, the offer row and sticky offers', () => {
+    it('LBL-34: on_order keeps the campaign stripe and omits the offer row and sticky offers', () => {
       width = 920
       installObserver(0)
       mockLabelsRef.current = catalogPromoLabels()
@@ -1726,9 +1726,35 @@ describe('WatchPage (CAT-57–CAT-69, CAT-87, CAT-88)', () => {
         price: 400,
       })]
       renderWatchPage()
-      expect(screen.queryByTestId('campaign-stripe')).toBeNull()
+      const stripe = screen.getByTestId('campaign-stripe')
+      expect(stripe.textContent).toBe('Black Friday')
+      expect(follows(screen.getByTestId('top-bar-spacer'), stripe)).toBe(true)
+      expect(screen.getByTestId('watch-page-column').className).toMatch(/\bmd:pt-2\b/)
       expect(screen.queryByTestId('offer-row')).toBeNull()
       expect(within(screen.getByTestId('sticky-bar')).queryByTestId('offer-row')).toBeNull()
+      expect(within(screen.getByTestId('sticky-bar')).queryByTestId('campaign-stripe')).toBeNull()
+    })
+
+    it('keeps the campaign stripe on a missing watch and on a listing that disables the campaign', () => {
+      mockLabelsRef.current = catalogPromoLabels()
+      renderWatchPage('slug-ausente')
+      expect(screen.getByTestId('campaign-stripe').textContent).toBe('Black Friday')
+      expect(screen.getByTestId('watch-page-column').className).toMatch(/\bmd:pt-2\b/)
+      cleanup()
+
+      mockLabelsRef.current = catalogPromoLabels()
+      mockProductsRef.current = [makeProduct({
+        listings: [{
+          id: 'listing',
+          state: 'new',
+          availabilityStatus: 'available',
+          images: ['foto.webp'],
+          disabledLabels: ['black-friday'],
+          variants: [{ axes: [], price: 369.9, mainImage: 'foto.webp', availabilityStatus: 'available' }],
+        }],
+      })]
+      renderWatchPage()
+      expect(screen.getByTestId('campaign-stripe').textContent).toBe('Black Friday')
     })
   })
 

@@ -770,4 +770,50 @@ describe('CatalogPage filters', () => {
     expect(screen.queryByRole('heading', { name: 'Female' })).toBeNull()
   })
 
+  it('shows the active campaign stripe under the top bar on every vitrine, including on-order cards', () => {
+    mockLabelsRef.current = parseLabels([
+      campaignLabel({ text: 'Tarja longa da campanha', shortText: 'Selo curto' }),
+    ])
+    mockProductsRef.current = [
+      catalogProduct({
+        slug: 'encomenda',
+        title: 'Encomenda',
+        listings: [
+          {
+            ...listing('encomenda', { availabilityStatus: 'on_order', price: undefined }),
+            disabledLabels: ['black-friday'],
+          },
+        ],
+      }),
+    ]
+    renderHome('/')
+    const stripe = screen.getByTestId('campaign-stripe')
+    const spacer = screen.getByTestId('top-bar-spacer')
+    const main = screen.getByRole('main')
+    expect(stripe.textContent).toContain('Tarja longa da campanha')
+    expect(stripe.textContent).not.toContain('Selo curto')
+    expect((spacer.compareDocumentPosition(stripe) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0).toBe(true)
+    expect((stripe.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0).toBe(true)
+    const column = screen.getByTestId('catalog-page-column')
+    expect(column.className).toMatch(/\bmd:pt-2\b/)
+    expect(column.className).not.toMatch(/\bmd:py-4\b/)
+    expect(column.className).not.toMatch(/\bpy-2\b/)
+  })
+
+  it('omits the campaign stripe and keeps the vitrine padding when no campaign is enabled', () => {
+    mockLabelsRef.current = parseLabels([offerLabel()])
+    mockProductsRef.current = [
+      catalogProduct({
+        slug: 'disponivel',
+        title: 'Disponível',
+        listings: [listing('disponivel', { availabilityStatus: 'available' })],
+      }),
+    ]
+    renderHome('/')
+    expect(screen.queryByTestId('campaign-stripe')).toBeNull()
+    const column = screen.getByTestId('catalog-page-column')
+    expect(column.className).toMatch(/\bpy-2\b/)
+    expect(column.className).toMatch(/\bmd:py-4\b/)
+  })
+
 })

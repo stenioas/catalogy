@@ -30,6 +30,7 @@ export type {
   SectionId,
 } from './catalog/listings.ts'
 export {
+  activeCampaign,
   parseLabels,
   resolveLabels,
   type Label,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Listing, Variant } from '../schemas/product.ts'
-import { parseLabels, resolveLabels } from './labels.ts'
+import { activeCampaign, parseLabels, resolveLabels } from './labels.ts'
 
 function campaign(overrides: Record<string, unknown> = {}) {
   return {
@@ -179,6 +179,27 @@ function catalogVariant(overrides: Record<string, unknown> = {}): Variant {
     ...overrides,
   } as Variant
 }
+
+describe('activeCampaign', () => {
+  it('devolve a campanha enabled, mesmo com ofertas e campanhas desligadas', () => {
+    const labels = parseLabels([
+      offer(),
+      campaign({ id: 'cyber-monday', enabled: false, shortText: 'Cyber Monday' }),
+      campaign({ shortText: 'Black Friday' }),
+    ])
+    expect(activeCampaign(labels)).toMatchObject({
+      id: 'black-friday',
+      text: 'Black Friday',
+      shortText: 'Black Friday',
+    })
+  })
+
+  it('devolve null quando nenhuma campanha está enabled', () => {
+    expect(activeCampaign(parseLabels([campaign({ enabled: false }), offer()]))).toBeNull()
+    expect(activeCampaign(parseLabels([offer()]))).toBeNull()
+    expect(activeCampaign([])).toBeNull()
+  })
+})
 
 describe('resolveLabels', () => {
   it('LBL-15: variante on_order devolve campanha e ofertas vazias', () => {

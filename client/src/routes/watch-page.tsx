@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 
 import {
+  activeCampaign,
   listingByPath,
   listingPath,
   resolveVariant,
@@ -378,6 +379,8 @@ export function WatchPage({ slug, listingId }: WatchPageProps) {
     resolutionQuery,
     catalogGenerated.labels,
   )
+  const campaign = activeCampaign(catalogGenerated.labels)
+  const hasCampaign = campaign !== null
   const product = catalogGenerated.products.find((item) => item.slug === slug)
   const listing = view.missing || product === undefined
     ? undefined
@@ -386,8 +389,9 @@ export function WatchPage({ slug, listingId }: WatchPageProps) {
     return (
       <>
         <TopBar catalogHref={catalogHref} onReturn={returnInHistory} />
+        {campaign !== null ? <CampaignStripe campaign={campaign} /> : null}
         <main className="max-w-full min-w-0 overflow-x-clip">
-          <div data-testid="watch-page-column" className={watchPageColumnClassName(false)}>
+          <div data-testid="watch-page-column" className={watchPageColumnClassName(hasCampaign)}>
             <p className="m-0 text-[var(--ink-primary)]">{MISSING_WATCH_MESSAGE}</p>
           </div>
         </main>
@@ -421,12 +425,10 @@ export function WatchPage({ slug, listingId }: WatchPageProps) {
     })
   }
 
-  const hasCampaign = view.campaign !== null
-
   return (
     <>
       <TopBar catalogHref={catalogHref} onReturn={returnInHistory} />
-      {hasCampaign ? <CampaignStripe campaign={view.campaign} /> : null}
+      {campaign !== null ? <CampaignStripe campaign={campaign} /> : null}
       <main className="max-w-full min-w-0 overflow-x-clip">
         <div data-testid="watch-page-column" className={watchPageColumnClassName(hasCampaign)}>
           <WatchColumn

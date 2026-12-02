@@ -147,6 +147,15 @@ function toResolvedOffer(label: CampaignLabel | OfferLabel): ResolvedOffer {
   }
 }
 
+export function activeCampaign(labels: readonly Label[]): ResolvedCampaign | null {
+  for (const label of labels) {
+    if (label.type === 'campaign' && label.enabled) {
+      return { ...toResolvedOffer(label), shortText: label.shortText }
+    }
+  }
+  return null
+}
+
 export function resolveLabels(
   labels: Label[],
   listing: ListingWithDisabled,

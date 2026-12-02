@@ -1,9 +1,10 @@
 import type { Label } from '@catalogo/shared'
-import { activeFilter, filterHasCards, homeCards } from '@catalogo/shared'
+import { activeCampaign, activeFilter, filterHasCards, homeCards } from '@catalogo/shared'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 import * as catalogGenerated from '../catalog/products.generated'
+import { CampaignStripe } from '../components/catalog/product-badges'
 import { TopBar } from '../components/catalog/top-bar'
 import { WatchCard } from '../components/catalog/watch-card'
 import { Button } from '../components/ui/button'
@@ -77,6 +78,11 @@ function useViewportWidth(): number {
   return width
 }
 
+function catalogPageColumnClassName(hasCampaign: boolean): string {
+  const base = 'catalog-column catalog-vitrine'
+  return hasCampaign ? `${base} pb-2 md:pt-2 md:pb-4` : `${base} py-2 md:py-4`
+}
+
 function eagerCardCount(): number {
   const width = window.innerWidth || 1024
   const height = window.innerHeight || 800
@@ -94,6 +100,8 @@ export function CatalogPage() {
     requested !== 'all' && !filterHasCards(catalogProducts, requested, catalogLabels)
       ? 'all'
       : requested
+  const campaign = activeCampaign(catalogLabels)
+  const hasCampaign = campaign !== null
   const cards = homeCards(catalogProducts, resolved, catalogLabels)
   const filters = buildFilterPills(catalogLabels)
   const eagerCards = eagerCardCount()
@@ -113,8 +121,9 @@ export function CatalogPage() {
   return (
     <>
       <TopBar />
+      {campaign !== null ? <CampaignStripe campaign={campaign} /> : null}
       <main className="max-w-full min-w-0 overflow-x-clip">
-        <div data-testid="catalog-page-column" className="catalog-column catalog-vitrine py-2 md:py-4">
+        <div data-testid="catalog-page-column" className={catalogPageColumnClassName(hasCampaign)}>
           <div className="mb-2 md:mb-6">
             <div role="group" aria-label="Filtros" className="catalog-filters flex flex-nowrap gap-2 overflow-x-auto px-1">
               {filters.map((filter) => (
