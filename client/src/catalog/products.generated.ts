@@ -136,7 +136,7 @@ export const products: Product[] = [
             "state": "used",
             "availabilityStatus": "available",
             "price": 499.9,
-            "listPrice": 689.9,
+            "listPrice": 724.9,
             "mainImage": "addiesdive-ad2035-1.webp"
           }
         ]
@@ -465,10 +465,10 @@ export const products: Product[] = [
             ],
             "state": "used",
             "availabilityStatus": "available",
-            "price": 329.9,
-            "listPrice": 499.9,
+            "price": 339.9,
+            "listPrice": 539.9,
             "mainImage": "addiesdive-my-h3-2qz-7.webp",
-            "observations": "Produto usado algumas vezes. Sem marcas de uso."
+            "observations": "Em perfeito estado. Poucas marcas de uso."
           },
           {
             "axes": [
@@ -3625,7 +3625,7 @@ export const products: Product[] = [
             "state": "used",
             "availabilityStatus": "available",
             "price": 599.9,
-            "listPrice": 799.9,
+            "listPrice": 924.9,
             "mainImage": "keaso-k002-7.webp"
           },
           {
@@ -5090,7 +5090,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 999.9,
             "listPrice": 1399.9,
             "mainImage": "pagani-design-pd-1701-6.webp"
@@ -6748,8 +6748,8 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
-            "price": 29.9,
+            "availabilityStatus": "available",
+            "price": 24.9,
             "listPrice": 39.9,
             "mainImage": "trisjem-porta-cartoes-ultrafino-7.webp"
           },
@@ -8007,7 +8007,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 94.9,
             "listPrice": 119.9,
             "mainImage": "skmei-1988-9.webp"

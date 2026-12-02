@@ -60,8 +60,8 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "coming_soon",
-          "price": 29.9,
+          "availabilityStatus": "available",
+          "price": 24.9,
           "listPrice": 39.9,
           "mainImage": "trisjem-porta-cartoes-ultrafino-7.webp"
         },
