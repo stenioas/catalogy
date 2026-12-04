@@ -1,7 +1,7 @@
 [
   {
     "id": "black-friday",
-    "enabled": true,
+    "enabled": false,
     "type": "campaign",
     "text": "Aproveite a Black Friday até 03/12 às 23:59",
     "shortText": "Black Friday",

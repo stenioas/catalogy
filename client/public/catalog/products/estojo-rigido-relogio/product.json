@@ -46,10 +46,8 @@
               "valueId": "1pc-black"
             }
           ],
-          "availabilityStatus": "available",
-          "mainImage": "estojo-rigido-relogio-1.webp",
-          "price": 19.9,
-          "listPrice": 34.9
+          "availabilityStatus": "on_order",
+          "mainImage": "estojo-rigido-relogio-1.webp"
         }
       ]
     }

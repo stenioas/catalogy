@@ -119,8 +119,8 @@
           ],
           "state": "new",
           "availabilityStatus": "available",
-          "price": 99.9,
-          "listPrice": 144.9,
+          "price": 119.9,
+          "listPrice": 149.9,
           "mainImage": "opk-6003-7.webp"
         },
         {
@@ -131,9 +131,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "available",
-          "price": 109.9,
-          "listPrice": 154.9,
+          "availabilityStatus": "on_order",
           "mainImage": "opk-6003-8.webp"
         },
         {
@@ -145,8 +143,8 @@
           ],
           "state": "new",
           "availabilityStatus": "coming_soon",
-          "price": 99.9,
-          "listPrice": 144.9,
+          "price": 119.9,
+          "listPrice": 149.9,
           "mainImage": "opk-6003-10.webp"
         },
         {
@@ -158,7 +156,7 @@
           ],
           "state": "new",
           "availabilityStatus": "available",
-          "price": 99.9,
+          "price": 119.9,
           "listPrice": 149.9,
           "mainImage": "opk-6003-12.webp"
         },

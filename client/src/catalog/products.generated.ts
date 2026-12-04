@@ -135,9 +135,10 @@ export const products: Product[] = [
             ],
             "state": "used",
             "availabilityStatus": "available",
-            "price": 499.9,
+            "price": 549.9,
             "listPrice": 724.9,
-            "mainImage": "addiesdive-ad2035-1.webp"
+            "mainImage": "addiesdive-ad2035-1.webp",
+            "observations": "Em perfeito estado. Poucas marcas de uso."
           }
         ]
       }
@@ -283,8 +284,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 399.9,
-            "listPrice": 539.9,
+            "price": 449.9,
+            "listPrice": 599.9,
             "mainImage": "addiesdive-ad2554-7.webp"
           },
           {
@@ -630,8 +631,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 389.9,
-            "listPrice": 499.9,
+            "price": 399.9,
+            "listPrice": 599.9,
             "mainImage": "addiesdive-my-h3-c-7.webp"
           },
           {
@@ -1314,10 +1315,10 @@ export const products: Product[] = [
                 "valueId": "silver-mintblue"
               }
             ],
-            "state": "new",
+            "state": "openbox",
             "availabilityStatus": "available",
-            "price": 349.9,
-            "listPrice": 499.9,
+            "price": 299.9,
+            "listPrice": 429.9,
             "mainImage": "aimimo-design-tsuyosa-1.webp"
           },
           {
@@ -1845,8 +1846,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 119.9,
-            "listPrice": 149.9,
+            "price": 146.9,
+            "listPrice": 164.9,
             "mainImage": "curren-8106-6.webp"
           },
           {
@@ -1858,8 +1859,6 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "on_order",
-            "price": 119.9,
-            "listPrice": 149.9,
             "mainImage": "curren-8106-8.webp"
           },
           {
@@ -2749,8 +2748,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 199.9,
-            "listPrice": 299.9,
+            "price": 219.9,
+            "listPrice": 289.9,
             "mainImage": "curren-8499-11.webp"
           },
           {
@@ -2976,8 +2975,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 119.9,
-            "listPrice": 154.9,
+            "price": 142.9,
+            "listPrice": 159.9,
             "mainImage": "curren-9007-4.webp"
           },
           {
@@ -3171,8 +3170,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 99.9,
-            "listPrice": 144.9,
+            "price": 129.9,
+            "listPrice": 154.9,
             "mainImage": "curren-9093-7.webp"
           },
           {
@@ -3477,10 +3476,8 @@ export const products: Product[] = [
                 "valueId": "1pc-black"
               }
             ],
-            "availabilityStatus": "available",
-            "mainImage": "estojo-rigido-relogio-1.webp",
-            "price": 19.9,
-            "listPrice": 34.9
+            "availabilityStatus": "on_order",
+            "mainImage": "estojo-rigido-relogio-1.webp"
           }
         ]
       }
@@ -3624,7 +3621,7 @@ export const products: Product[] = [
             ],
             "state": "used",
             "availabilityStatus": "available",
-            "price": 599.9,
+            "price": 649.9,
             "listPrice": 924.9,
             "mainImage": "keaso-k002-7.webp"
           },
@@ -4083,8 +4080,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 99.9,
-            "listPrice": 144.9,
+            "price": 119.9,
+            "listPrice": 149.9,
             "mainImage": "opk-6003-7.webp"
           },
           {
@@ -4095,9 +4092,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 109.9,
-            "listPrice": 154.9,
+            "availabilityStatus": "on_order",
             "mainImage": "opk-6003-8.webp"
           },
           {
@@ -4109,8 +4104,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "coming_soon",
-            "price": 99.9,
-            "listPrice": 144.9,
+            "price": 119.9,
+            "listPrice": 149.9,
             "mainImage": "opk-6003-10.webp"
           },
           {
@@ -4122,7 +4117,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 99.9,
+            "price": 119.9,
             "listPrice": 149.9,
             "mainImage": "opk-6003-12.webp"
           },
@@ -5092,7 +5087,7 @@ export const products: Product[] = [
             "state": "new",
             "availabilityStatus": "available",
             "price": 999.9,
-            "listPrice": 1399.9,
+            "listPrice": 1299.9,
             "mainImage": "pagani-design-pd-1701-6.webp"
           },
           {
@@ -5542,8 +5537,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 129.9,
-            "listPrice": 184.9,
+            "price": 179.9,
+            "listPrice": 209.9,
             "mainImage": "poedagar-682-8.webp"
           },
           {
@@ -5820,8 +5815,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 119.9,
-            "listPrice": 154.9,
+            "price": 143.9,
+            "listPrice": 179.9,
             "mainImage": "poedagar-786-12.webp"
           },
           {
@@ -6077,8 +6072,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 134.9,
-            "listPrice": 224.9,
+            "price": 199.9,
+            "listPrice": 249.9,
             "mainImage": "poedagar-834-9.webp"
           },
           {
@@ -6337,8 +6332,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 129.9,
-            "listPrice": 169.9,
+            "price": 149.9,
+            "listPrice": 184.9,
             "mainImage": "poedagar-910-7.webp"
           },
           {
@@ -6405,8 +6400,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 144.9,
-            "listPrice": 184.9,
+            "price": 159.9,
+            "listPrice": 199.9,
             "mainImage": "poedagar-910-12.webp"
           },
           {
@@ -6590,8 +6585,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 124.9,
-            "listPrice": 174.9,
+            "price": 174.9,
+            "listPrice": 219.9,
             "mainImage": "poedagar-970s-wh-1.webp"
           },
           {
@@ -7607,8 +7602,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 79.9,
-            "listPrice": 109.9,
+            "price": 94.9,
+            "listPrice": 114.9,
             "mainImage": "skmei-1628-8.webp"
           },
           {
@@ -8008,8 +8003,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 94.9,
-            "listPrice": 119.9,
+            "price": 109.9,
+            "listPrice": 129.9,
             "mainImage": "skmei-1988-9.webp"
           },
           {
@@ -8021,8 +8016,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "coming_soon",
-            "price": 94.9,
-            "listPrice": 119.9,
+            "price": 109.9,
+            "listPrice": 129.9,
             "mainImage": "skmei-1988-10.webp"
           },
           {
@@ -8304,7 +8299,7 @@ export const products: Product[] = [
             ],
             "state": "openbox",
             "availabilityStatus": "available",
-            "price": 499.9,
+            "price": 529.9,
             "listPrice": 629.9,
             "mainImage": "steelflier-sf741-2.webp",
             "observations": "Foi aberto para inspeção e teste. Não foi utilizado."
@@ -8510,8 +8505,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 104.9,
-            "listPrice": 144.9,
+            "price": 119.9,
+            "listPrice": 159.9,
             "mainImage": "tomi-t301-8.webp"
           },
           {
@@ -8523,8 +8518,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 104.9,
-            "listPrice": 144.9,
+            "price": 119.9,
+            "listPrice": 159.9,
             "mainImage": "tomi-t301-12.webp"
           },
           {
@@ -8710,7 +8705,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 69.9,
+            "price": 79.9,
             "listPrice": 99.9,
             "mainImage": "tpw-k3048-8.webp"
           },
@@ -8723,7 +8718,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 79.9,
+            "price": 84.9,
             "listPrice": 104.9,
             "mainImage": "tpw-k3048-9.webp"
           },
@@ -8929,8 +8924,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 79.9,
-            "listPrice": 104.9,
+            "price": 89.9,
+            "listPrice": 114.9,
             "mainImage": "tpw-k7101-12.webp"
           }
         ]
@@ -9064,7 +9059,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 199.9,
+            "price": 219.9,
             "listPrice": 249.9,
             "mainImage": "x-gear-2232g-7.webp"
           },
@@ -9121,7 +9116,7 @@ export const products: Product[] = [
 export const labels: Label[] = [
   {
     "id": "black-friday",
-    "enabled": true,
+    "enabled": false,
     "type": "campaign",
     "text": "Aproveite a Black Friday até 03/12 às 23:59",
     "shortText": "Black Friday",

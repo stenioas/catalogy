@@ -129,10 +129,10 @@
               "valueId": "silver-mintblue"
             }
           ],
-          "state": "new",
+          "state": "openbox",
           "availabilityStatus": "available",
-          "price": 349.9,
-          "listPrice": 499.9,
+          "price": 299.9,
+          "listPrice": 429.9,
           "mainImage": "aimimo-design-tsuyosa-1.webp"
         },
         {

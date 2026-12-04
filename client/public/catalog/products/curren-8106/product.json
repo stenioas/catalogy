@@ -122,8 +122,8 @@
           ],
           "state": "new",
           "availabilityStatus": "available",
-          "price": 119.9,
-          "listPrice": 149.9,
+          "price": 146.9,
+          "listPrice": 164.9,
           "mainImage": "curren-8106-6.webp"
         },
         {
@@ -135,8 +135,6 @@
           ],
           "state": "new",
           "availabilityStatus": "on_order",
-          "price": 119.9,
-          "listPrice": 149.9,
           "mainImage": "curren-8106-8.webp"
         },
         {
