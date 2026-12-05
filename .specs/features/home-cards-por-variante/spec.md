@@ -212,7 +212,7 @@ O resultado é um card por variante encomendável em estoque, com o título da f
 | CARD-13 | P1: Ordem dos cards | Tasks | Done in T3 |
 | CARD-14 | P1: Ordem dos cards | Tasks | Done in T3 |
 | CARD-15 | P2: Selo, título e ficha | Tasks | Done in T7, T8 |
-| CARD-16 | P2: Selo, título e ficha | Tasks | Pending |
+| CARD-16 | P2: Selo, título e ficha | Tasks | Done in T9 |
 | CARD-17 | P2: Contrato escrito | Tasks | Done in T4, T5, T6 |
 
 **Coverage:** 17 total, 17 mapped to tasks, 0 unmapped

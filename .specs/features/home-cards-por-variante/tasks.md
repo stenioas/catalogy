@@ -316,6 +316,8 @@ T7, depois T8, depois T9.
 
 ### T9: Seminovo na ficha
 
+**Status**: done
+
 **What**: A ficha mostra Seminovo em laranja com PackageOpen e mantém Novo verde.
 **Where**: `client/src/components/catalog/product-badges.tsx`
 **Depends on**: T8, T3

@@ -36,9 +36,11 @@ function resize(next: number) {
 
 const STATE_FROM_LABEL: Record<string, Listing['state']> = {
   Novo: 'new',
+  Seminovo: 'likenew',
   Openbox: 'openbox',
   Usado: 'used',
   new: 'new',
+  likenew: 'likenew',
   openbox: 'openbox',
   used: 'used',
   defective: 'defective',
@@ -262,10 +264,11 @@ describe('WatchPage (CAT-57–CAT-69, CAT-87, CAT-88)', () => {
   })
 
   it.each([
-    ['Novo', 'bg-availability-available', 'text-availability-available-foreground'],
-    ['Openbox', 'bg-orange-600', 'text-white'],
-    ['Usado', 'bg-orange-600', 'text-white'],
-  ] as const)('shows state %s as a pill under the title on mobile', (state, background, foreground) => {
+    ['Novo', 'bg-availability-available', 'text-availability-available-foreground', 'lucide-package-check'],
+    ['Seminovo', 'bg-orange-600', 'text-white', 'lucide-package-open'],
+    ['Openbox', 'bg-orange-600', 'text-white', 'lucide-package-open'],
+    ['Usado', 'bg-orange-600', 'text-white', 'lucide-recycle'],
+  ] as const)('shows state %s as a pill under the title on mobile', (state, background, foreground, iconClass) => {
     mockProductsRef.current = [makeProduct({ state })]
     renderWatchPage()
     const heading = screen.getByRole('heading', { level: 1, name: 'Seculus' })
@@ -277,6 +280,7 @@ describe('WatchPage (CAT-57–CAT-69, CAT-87, CAT-88)', () => {
     expect(stateLabel.className).toMatch(/\brounded-full\b/)
     expect(stateLabel.className).toMatch(new RegExp(`\\b${background}\\b`))
     expect(stateLabel.className).toMatch(new RegExp(`\\b${foreground}\\b`))
+    expect(stateLabel.querySelector('svg')?.classList.contains(iconClass)).toBe(true)
     expect(line.className).toMatch(/\bgap-1\.5\b/)
     expect(screen.getByTestId('watch-metadata').contains(line)).toBe(true)
     expect(identity.className).toMatch(/\bgap-0\.5\b/)

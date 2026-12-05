@@ -112,6 +112,7 @@ const conditionPillClassName = 'inline-flex h-5 items-center gap-1 rounded-full 
 
 const stateIcons: Partial<Record<Listing['state'], LucideIcon>> = {
   new: PackageCheck,
+  likenew: PackageOpen,
   used: Recycle,
   openbox: PackageOpen,
 }
