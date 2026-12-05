@@ -248,6 +248,8 @@ T7, depois T8, depois T9.
 
 ### T7: Pílula Seminovos e chave do card
 
+**Status**: done
+
 **What**: A home mostra Seminovos entre Novos e Openbox e distingue o `<li>` de cada variante.
 **Where**: `client/src/routes/catalog-page.tsx`
 **Depends on**: T3

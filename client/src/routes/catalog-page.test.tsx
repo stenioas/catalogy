@@ -10,7 +10,13 @@ import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router-d
 
 import { writeProductsModule } from '../../scripts/catalog'
 import { ThemeProvider } from '../components/theme-provider'
-import { CatalogPage, eagerHomeCardCount, homeColumnCount, vitrineContentWidth } from './catalog-page'
+import {
+  CatalogPage,
+  eagerHomeCardCount,
+  homeCardListKey,
+  homeColumnCount,
+  vitrineContentWidth,
+} from './catalog-page'
 
 const clientRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -235,7 +241,7 @@ describe('CatalogPage (CAT-43, CAT-48, CAT-49–CAT-51, CAT-121, CAT-122)', () =
 
   it('keeps the first screen eager and lazy-loads the card covers below it', () => {
     expect(eagerHomeCardCount(390, 700)).toBe(4)
-    expect(eagerHomeCardCount(1280, 800)).toBe(18)
+    expect(eagerHomeCardCount(1280, 800)).toBe(12)
     const previousWidth = window.innerWidth
     const previousHeight = window.innerHeight
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 })
@@ -495,6 +501,7 @@ describe('CatalogPage filters', () => {
       'Feminino',
       'Masculino',
       'Novos',
+      'Seminovos',
       'Openbox',
       'Usados',
     ])
@@ -535,6 +542,7 @@ describe('CatalogPage filters', () => {
       'Feminino',
       'Masculino',
       'Novos',
+      'Seminovos',
       'Openbox',
       'Usados',
     ])
@@ -661,6 +669,7 @@ describe('CatalogPage filters', () => {
       'Feminino',
       'Masculino',
       'Novos',
+      'Seminovos',
       'Openbox',
       'Usados',
     ])
@@ -730,6 +739,107 @@ describe('CatalogPage filters', () => {
     expect(router.state.location.search).toBe('?filter=new')
     fireEvent.click(screen.getByRole('button', { name: 'Openbox' }))
     expect(router.state.location.search).toBe('?filter=openbox')
+  })
+
+  it('CARD-12 CARD-15 CARD-16: Seminovos sits between Novos and Openbox and marks active for likenew', () => {
+    mockProductsRef.current = [
+      catalogProduct({
+        slug: 'semi-watch',
+        title: 'Semi Watch',
+        listings: [listing('semi-watch', { state: 'likenew', availabilityStatus: 'available' })],
+      }),
+    ]
+    const router = renderHome('/?filter=likenew')
+    const group = screen.getByRole('group', { name: 'Filtros' })
+    const pillLabels = within(group).getAllByRole('button').map((button) => button.textContent)
+    expect(pillLabels.indexOf('Novos')).toBeLessThan(pillLabels.indexOf('Seminovos'))
+    expect(pillLabels.indexOf('Seminovos')).toBeLessThan(pillLabels.indexOf('Openbox'))
+    expect(screen.getByRole('button', { name: 'Seminovos', pressed: true })).toBeDefined()
+    expect(router.state.location.search).toBe('?filter=likenew')
+    expect(screen.getByRole('heading', { name: 'Semi Watch' })).toBeDefined()
+  })
+
+  it('CARD-12: disables Seminovos when no likenew card exists', () => {
+    mockProductsRef.current = [
+      catalogProduct({
+        slug: 'new-only',
+        title: 'Novo Only',
+        listings: [listing('new-only', { state: 'new', availabilityStatus: 'available' })],
+      }),
+    ]
+    renderHome('/')
+    expect(screen.getByRole('button', { name: 'Seminovos' })).toHaveProperty('disabled', true)
+    expect(screen.getByRole('button', { name: 'Novos' })).toHaveProperty('disabled', false)
+  })
+
+  it('CARD-15: writes likenew when Seminovos is pressed', () => {
+    mockProductsRef.current = [
+      catalogProduct({
+        slug: 'semi-watch',
+        title: 'Semi Watch',
+        listings: [listing('semi-watch', { state: 'likenew', availabilityStatus: 'available' })],
+      }),
+    ]
+    const router = renderHome('/')
+    fireEvent.click(screen.getByRole('button', { name: 'Seminovos' }))
+    expect(router.state.location.search).toBe('?filter=likenew')
+    expect(screen.getByRole('button', { name: 'Seminovos', pressed: true })).toBeDefined()
+  })
+
+  it('CARD-15 CARD-16: homeCardListKey separates variants on the same listing', () => {
+    expect(
+      homeCardListKey({
+        listingId: 'shared-listing',
+        path: '/product/foo/shared-listing?v=preto',
+      }),
+    ).not.toBe(
+      homeCardListKey({
+        listingId: 'shared-listing',
+        path: '/product/foo/shared-listing?v=azul',
+      }),
+    )
+  })
+
+  it('CARD-15 CARD-16: renders one list item per stock variant on the same listing', () => {
+    mockProductsRef.current = [
+      catalogProduct({
+        slug: 'dual-variant',
+        title: 'Dual Variant',
+        axes: [
+          {
+            id: 'cor',
+            label: 'Cor',
+            values: [
+              { id: 'preto', value: 'Preto' },
+              { id: 'azul', value: 'Azul' },
+            ],
+          },
+        ],
+        listings: [
+          {
+            id: 'dual-listing',
+            state: 'new',
+            images: ['cover.webp'],
+            variants: [
+              variant({
+                axes: [{ axisId: 'cor', valueId: 'preto' }],
+                availabilityStatus: 'available',
+                price: 100,
+              }),
+              variant({
+                axes: [{ axisId: 'cor', valueId: 'azul' }],
+                availabilityStatus: 'available',
+                price: 110,
+              }),
+            ],
+          },
+        ],
+      }),
+    ]
+    renderHome('/')
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    expect(screen.getByRole('heading', { name: 'Dual Variant Preto' })).toBeDefined()
+    expect(screen.getByRole('heading', { name: 'Dual Variant Azul' })).toBeDefined()
   })
 
   it('disables Todos and shows the empty text when there are no cards', () => {

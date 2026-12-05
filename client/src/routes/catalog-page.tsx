@@ -13,9 +13,14 @@ const FIXED_FILTERS = [
   { id: 'female', label: 'Feminino' },
   { id: 'male', label: 'Masculino' },
   { id: 'new', label: 'Novos' },
+  { id: 'likenew', label: 'Seminovos' },
   { id: 'openbox', label: 'Openbox' },
   { id: 'used', label: 'Usados' },
 ] as const
+
+export function homeCardListKey(card: { listingId: string; path: string }): string {
+  return `${card.listingId}:${card.path}`
+}
 
 export function buildFilterPills(labels: Label[]) {
   const labelPills = labels
@@ -33,7 +38,7 @@ const resultsEnterClass =
 /** Narrowest column. Two still fit a 360px vitrine after 12px of side padding. */
 export const HOME_COLUMN_MIN_PX = 152
 export const HOME_COLUMN_GAP_PX = 8
-const HOME_CARD_BODY_PX = 120
+const HOME_CARD_BODY_PX = 158
 
 export function vitrineContentWidth(viewportWidth: number): number {
   const capped = Math.min(Math.max(viewportWidth, 0), 1120)
@@ -167,7 +172,7 @@ export function CatalogPage() {
                         if (product === undefined) return null
                         const index = cards.indexOf(card)
                         return (
-                          <li key={`${card.slug}-${card.listingId}`} className="min-w-0">
+                          <li key={homeCardListKey(card)} className="min-w-0">
                             <WatchCard
                               product={product}
                               card={card}

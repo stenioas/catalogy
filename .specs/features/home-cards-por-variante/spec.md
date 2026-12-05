@@ -208,10 +208,10 @@ O resultado é um card por variante encomendável em estoque, com o título da f
 | CARD-09 | P1: Estado Seminovo | Tasks | Done in T1 |
 | CARD-10 | P1: Estado Seminovo | Tasks | Done in T2 |
 | CARD-11 | P1: Filtros da home | Tasks | Done in T3 |
-| CARD-12 | P1: Filtros da home | Tasks | Done in T3 |
+| CARD-12 | P1: Filtros da home | Tasks | Done in T3, T7 |
 | CARD-13 | P1: Ordem dos cards | Tasks | Done in T3 |
 | CARD-14 | P1: Ordem dos cards | Tasks | Done in T3 |
-| CARD-15 | P2: Selo, título e ficha | Tasks | Pending |
+| CARD-15 | P2: Selo, título e ficha | Tasks | Done in T7, T8 |
 | CARD-16 | P2: Selo, título e ficha | Tasks | Pending |
 | CARD-17 | P2: Contrato escrito | Tasks | Done in T4, T5, T6 |
 
