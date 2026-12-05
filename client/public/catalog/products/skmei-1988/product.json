@@ -161,9 +161,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "available",
-          "price": 109.9,
-          "listPrice": 129.9,
+          "availabilityStatus": "on_order",
           "mainImage": "skmei-1988-9.webp"
         },
         {
@@ -174,7 +172,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "coming_soon",
+          "availabilityStatus": "available",
           "price": 109.9,
           "listPrice": 129.9,
           "mainImage": "skmei-1988-10.webp"

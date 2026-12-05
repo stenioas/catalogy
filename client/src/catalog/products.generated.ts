@@ -133,12 +133,12 @@ export const products: Product[] = [
                 "valueId": "steel"
               }
             ],
-            "state": "used",
+            "state": "likenew",
             "availabilityStatus": "available",
             "price": 549.9,
             "listPrice": 724.9,
             "mainImage": "addiesdive-ad2035-1.webp",
-            "observations": "Em perfeito estado. Poucas marcas de uso."
+            "observations": "Em perfeito estado. Sem marcas de uso."
           }
         ]
       }
@@ -326,19 +326,19 @@ export const products: Product[] = [
         "values": [
           {
             "id": "black-steel",
-            "value": "black steel"
+            "value": "Black Steel"
           },
           {
             "id": "green-black-steel",
-            "value": "green black steel"
+            "value": "Green Black Steel"
           },
           {
             "id": "green-steel",
-            "value": "green steel"
+            "value": "Green Steel"
           },
           {
             "id": "blue-steel",
-            "value": "blue steel"
+            "value": "Blue Steel"
           }
         ],
         "presentation": "image"
@@ -464,12 +464,12 @@ export const products: Product[] = [
                 "valueId": "black-steel"
               }
             ],
-            "state": "used",
+            "state": "likenew",
             "availabilityStatus": "available",
             "price": 399.9,
             "listPrice": 579.9,
             "mainImage": "addiesdive-my-h3-2qz-7.webp",
-            "observations": "Em perfeito estado. Poucas marcas de uso."
+            "observations": "Em perfeito estado. Sem marcas de uso."
           },
           {
             "axes": [
@@ -971,8 +971,8 @@ export const products: Product[] = [
             ],
             "state": "openbox",
             "availabilityStatus": "available",
-            "price": 259.9,
-            "listPrice": 359.9,
+            "price": 299.9,
+            "listPrice": 399.9,
             "mainImage": "aimimo-design-air-king-2.webp",
             "observations": "Produto não foi usado. A embalagem foi aberta e o plástico foi removido."
           },
@@ -1887,7 +1887,7 @@ export const products: Product[] = [
   },
   {
     "slug": "curren-8361",
-    "title": "Curren Cronógrafo Esportivo",
+    "title": "Curren Cronógrafo",
     "description": "Relógio masculino de quartzo de origem japonesa, com cronógrafo, calendário e ponteiros luminosos. Possui caixa redonda em liga metálica, pulseira de aço inoxidável e vidro mineral endurecido. A descrição informa diâmetro do mostrador de 48 mm, espessura de 14 mm, pulseira de 240 mm de comprimento e 24 mm de largura, e peso de 170,6 g. Resistência à água de 30m (3 ATM).",
     "audience": "male",
     "axes": [
@@ -1901,7 +1901,7 @@ export const products: Product[] = [
           },
           {
             "id": "gold-box",
-            "value": "Gold box"
+            "value": "Gold Box"
           },
           {
             "id": "blue",
@@ -1909,15 +1909,15 @@ export const products: Product[] = [
           },
           {
             "id": "blue-box",
-            "value": "Blue box"
+            "value": "Blue Box"
           },
           {
             "id": "silver-white",
-            "value": "Silver white"
+            "value": "Silver White"
           },
           {
             "id": "silver-white-box",
-            "value": "Silver white box"
+            "value": "Silver White Box"
           },
           {
             "id": "black",
@@ -1925,15 +1925,15 @@ export const products: Product[] = [
           },
           {
             "id": "black-box",
-            "value": "Black box"
+            "value": "Black Box"
           },
           {
             "id": "silver-coffee",
-            "value": "Silver coffee"
+            "value": "Silver Coffee"
           },
           {
             "id": "silver-coffee-box",
-            "value": "Silver coffee box"
+            "value": "Silver Coffee Box"
           }
         ],
         "presentation": "image"
@@ -2592,7 +2592,7 @@ export const products: Product[] = [
   },
   {
     "slug": "curren-8499",
-    "title": "Curren OAK Cronógrafo Esportivo",
+    "title": "Curren OAK Cronógrafo",
     "description": "Relógio masculino de quartzo com cronógrafo, calendário completo e luminosidade, de estilo casual e esportivo. Caixa redonda em liga metálica, pulseira de aço inoxidável e vidro Hardlex. A descrição informa mostrador de 41 mm, espessura da caixa de 13 mm, largura da pulseira de 23 mm e peso de 120 g. Resistência à água de 30 m (3 ATM), com bateria incluída.",
     "audience": "male",
     "axes": [
@@ -2745,9 +2745,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 219.9,
-            "listPrice": 289.9,
+            "availabilityStatus": "on_order",
             "mainImage": "curren-8499-11.webp"
           },
           {
@@ -2791,8 +2789,10 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "on_order",
-            "mainImage": "curren-8499-1.webp"
+            "availabilityStatus": "available",
+            "price": 219.9,
+            "listPrice": 289.9,
+            "mainImage": "curren-8499-10.webp"
           },
           {
             "axes": [
@@ -3483,8 +3483,8 @@ export const products: Product[] = [
   },
   {
     "slug": "keaso-k002",
-    "title": "Keaso SKX 5 Sports",
-    "description": "Uma homenagem ao Seiko SKX 5 Sports. É um relógio do tipo diver (mergulho), com movimento de quartzo Miyota 2035 de origem japonesa. A caixa é de aço inoxidável 316L, com 13 mm de espessura, e a pulseira é de aço inoxidável com fecho dobrável com segurança. Possui vidro de safira, luminosidade C3 e resistência à água de 200 m (20 bar).",
+    "title": "Keaso 5 Sports",
+    "description": "Uma homenagem ao Seiko 5 Sports. É um relógio do tipo diver (mergulho), com movimento de quartzo Miyota 2035 de origem japonesa. A caixa é de aço inoxidável 316L, com 13 mm de espessura, e a pulseira é de aço inoxidável com fecho dobrável com segurança. Possui vidro de safira, luminosidade C3 e resistência à água de 200 m (20 bar).",
     "audience": "male",
     "axes": [
       {
@@ -3617,7 +3617,7 @@ export const products: Product[] = [
                 "valueId": "green"
               }
             ],
-            "state": "used",
+            "state": "likenew",
             "availabilityStatus": "available",
             "price": 649.9,
             "listPrice": 924.9,
@@ -4101,7 +4101,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 119.9,
             "listPrice": 149.9,
             "mainImage": "opk-6003-10.webp"
@@ -5280,11 +5280,11 @@ export const products: Product[] = [
         "values": [
           {
             "id": "black",
-            "value": "black"
+            "value": "Black"
           },
           {
             "id": "gray",
-            "value": "gray"
+            "value": "Gray"
           },
           {
             "id": "blue",
@@ -5347,9 +5347,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 24.9,
-            "listPrice": 39.9,
+            "availabilityStatus": "on_order",
             "mainImage": "pochete-nylon-ajustavel-8.webp"
           },
           {
@@ -7429,9 +7427,9 @@ export const products: Product[] = [
                 "valueId": "blue"
               }
             ],
-            "state": "used",
+            "state": "likenew",
             "availabilityStatus": "available",
-            "price": 279.9,
+            "price": 299.9,
             "listPrice": 369.9,
             "mainImage": "seculus-1.webp",
             "observations": "Acompanha caixa de metal e cantil"
@@ -8001,9 +7999,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 109.9,
-            "listPrice": 129.9,
+            "availabilityStatus": "on_order",
             "mainImage": "skmei-1988-9.webp"
           },
           {
@@ -8014,7 +8010,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 109.9,
             "listPrice": 129.9,
             "mainImage": "skmei-1988-10.webp"

@@ -10,19 +10,19 @@
       "values": [
         {
           "id": "black-steel",
-          "value": "black steel"
+          "value": "Black Steel"
         },
         {
           "id": "green-black-steel",
-          "value": "green black steel"
+          "value": "Green Black Steel"
         },
         {
           "id": "green-steel",
-          "value": "green steel"
+          "value": "Green Steel"
         },
         {
           "id": "blue-steel",
-          "value": "blue steel"
+          "value": "Blue Steel"
         }
       ],
       "presentation": "image"
@@ -148,12 +148,12 @@
               "valueId": "black-steel"
             }
           ],
-          "state": "used",
+          "state": "likenew",
           "availabilityStatus": "available",
           "price": 399.9,
           "listPrice": 579.9,
           "mainImage": "addiesdive-my-h3-2qz-7.webp",
-          "observations": "Em perfeito estado. Poucas marcas de uso."
+          "observations": "Em perfeito estado. Sem marcas de uso."
         },
         {
           "axes": [

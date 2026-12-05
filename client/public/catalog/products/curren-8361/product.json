@@ -1,6 +1,6 @@
 {
   "slug": "curren-8361",
-  "title": "Curren Cronógrafo Esportivo",
+  "title": "Curren Cronógrafo",
   "description": "Relógio masculino de quartzo de origem japonesa, com cronógrafo, calendário e ponteiros luminosos. Possui caixa redonda em liga metálica, pulseira de aço inoxidável e vidro mineral endurecido. A descrição informa diâmetro do mostrador de 48 mm, espessura de 14 mm, pulseira de 240 mm de comprimento e 24 mm de largura, e peso de 170,6 g. Resistência à água de 30m (3 ATM).",
   "audience": "male",
   "axes": [
@@ -14,7 +14,7 @@
         },
         {
           "id": "gold-box",
-          "value": "Gold box"
+          "value": "Gold Box"
         },
         {
           "id": "blue",
@@ -22,15 +22,15 @@
         },
         {
           "id": "blue-box",
-          "value": "Blue box"
+          "value": "Blue Box"
         },
         {
           "id": "silver-white",
-          "value": "Silver white"
+          "value": "Silver White"
         },
         {
           "id": "silver-white-box",
-          "value": "Silver white box"
+          "value": "Silver White Box"
         },
         {
           "id": "black",
@@ -38,15 +38,15 @@
         },
         {
           "id": "black-box",
-          "value": "Black box"
+          "value": "Black Box"
         },
         {
           "id": "silver-coffee",
-          "value": "Silver coffee"
+          "value": "Silver Coffee"
         },
         {
           "id": "silver-coffee-box",
-          "value": "Silver coffee box"
+          "value": "Silver Coffee Box"
         }
       ],
       "presentation": "image"

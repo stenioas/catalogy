@@ -130,12 +130,12 @@
               "valueId": "steel"
             }
           ],
-          "state": "used",
+          "state": "likenew",
           "availabilityStatus": "available",
           "price": 549.9,
           "listPrice": 724.9,
           "mainImage": "addiesdive-ad2035-1.webp",
-          "observations": "Em perfeito estado. Poucas marcas de uso."
+          "observations": "Em perfeito estado. Sem marcas de uso."
         }
       ]
     }
