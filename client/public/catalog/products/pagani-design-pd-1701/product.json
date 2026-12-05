@@ -210,10 +210,10 @@
               "valueId": "gold-green"
             }
           ],
-          "state": "new",
+          "state": "openbox",
           "availabilityStatus": "available",
-          "price": 999.9,
-          "listPrice": 1299.9,
+          "price": 1199.9,
+          "listPrice": 1459.9,
           "mainImage": "pagani-design-pd-1701-6.webp"
         },
         {

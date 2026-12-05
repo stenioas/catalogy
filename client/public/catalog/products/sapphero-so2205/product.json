@@ -72,6 +72,7 @@
   "listings": [
     {
       "id": "main-listing",
+      "enabled": false,
       "images": [
         "sapphero-so2205-1.webp",
         "sapphero-so2205-2.webp",

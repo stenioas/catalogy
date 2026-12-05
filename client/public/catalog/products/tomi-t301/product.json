@@ -139,9 +139,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "available",
-          "price": 119.9,
-          "listPrice": 159.9,
+          "availabilityStatus": "on_order",
           "mainImage": "tomi-t301-8.webp"
         },
         {

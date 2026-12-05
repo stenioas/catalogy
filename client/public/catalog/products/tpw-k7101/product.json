@@ -184,9 +184,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "available",
-          "price": 89.9,
-          "listPrice": 114.9,
+          "availabilityStatus": "on_order",
           "mainImage": "tpw-k7101-12.webp"
         }
       ]

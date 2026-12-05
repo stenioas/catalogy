@@ -284,7 +284,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 449.9,
+            "price": 499.9,
             "listPrice": 599.9,
             "mainImage": "addiesdive-ad2554-7.webp"
           },
@@ -466,8 +466,8 @@ export const products: Product[] = [
             ],
             "state": "used",
             "availabilityStatus": "available",
-            "price": 339.9,
-            "listPrice": 539.9,
+            "price": 399.9,
+            "listPrice": 579.9,
             "mainImage": "addiesdive-my-h3-2qz-7.webp",
             "observations": "Em perfeito estado. Poucas marcas de uso."
           },
@@ -631,8 +631,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 399.9,
-            "listPrice": 599.9,
+            "price": 459.9,
+            "listPrice": 629.9,
             "mainImage": "addiesdive-my-h3-c-7.webp"
           },
           {
@@ -783,8 +783,8 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 299.9,
-            "listPrice": 399.9,
+            "price": 349.9,
+            "listPrice": 449.9,
             "mainImage": "aimimo-design-daytona-8.webp"
           },
           {
@@ -1317,8 +1317,8 @@ export const products: Product[] = [
             ],
             "state": "openbox",
             "availabilityStatus": "available",
-            "price": 299.9,
-            "listPrice": 429.9,
+            "price": 349.9,
+            "listPrice": 489.9,
             "mainImage": "aimimo-design-tsuyosa-1.webp"
           },
           {
@@ -1845,9 +1845,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 146.9,
-            "listPrice": 164.9,
+            "availabilityStatus": "on_order",
             "mainImage": "curren-8106-6.webp"
           },
           {
@@ -4515,8 +4513,8 @@ export const products: Product[] = [
                 "valueId": "gray-366"
               }
             ],
-            "price": 799.9,
-            "listPrice": 999.9,
+            "price": 999.9,
+            "listPrice": 1114.9,
             "availabilityStatus": "coming_soon",
             "mainImage": "pagani-design-pd-1644-24.webp"
           },
@@ -5084,10 +5082,10 @@ export const products: Product[] = [
                 "valueId": "gold-green"
               }
             ],
-            "state": "new",
+            "state": "openbox",
             "availabilityStatus": "available",
-            "price": 999.9,
-            "listPrice": 1299.9,
+            "price": 1199.9,
+            "listPrice": 1459.9,
             "mainImage": "pagani-design-pd-1701-6.webp"
           },
           {
@@ -7015,8 +7013,8 @@ export const products: Product[] = [
             ],
             "state": "used",
             "availabilityStatus": "available",
-            "price": 349.9,
-            "listPrice": 549.9,
+            "price": 449.9,
+            "listPrice": 709.9,
             "mainImage": "rollstimi-rt-128-8.webp"
           }
         ]
@@ -7316,6 +7314,7 @@ export const products: Product[] = [
     "listings": [
       {
         "id": "main-listing",
+        "enabled": false,
         "images": [
           "sapphero-so2205-1.webp",
           "sapphero-so2205-2.webp",
@@ -8299,8 +8298,8 @@ export const products: Product[] = [
             ],
             "state": "openbox",
             "availabilityStatus": "available",
-            "price": 529.9,
-            "listPrice": 629.9,
+            "price": 519.9,
+            "listPrice": 659.9,
             "mainImage": "steelflier-sf741-2.webp",
             "observations": "Foi aberto para inspeção e teste. Não foi utilizado."
           },
@@ -8504,9 +8503,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 119.9,
-            "listPrice": 159.9,
+            "availabilityStatus": "on_order",
             "mainImage": "tomi-t301-8.webp"
           },
           {
@@ -8923,9 +8920,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 89.9,
-            "listPrice": 114.9,
+            "availabilityStatus": "on_order",
             "mainImage": "tpw-k7101-12.webp"
           }
         ]
@@ -9060,7 +9055,7 @@ export const products: Product[] = [
             "state": "new",
             "availabilityStatus": "available",
             "price": 219.9,
-            "listPrice": 249.9,
+            "listPrice": 264.9,
             "mainImage": "x-gear-2232g-7.webp"
           },
           {
