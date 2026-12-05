@@ -1593,15 +1593,14 @@ describe('homeCards filters', () => {
 
   it('CARD-11/CARD-12: labels likenew as Seminovo and filters likenew without mixing new', () => {
     expect(STATE_LABEL.likenew).toBe('Seminovo')
-    const products = [
-      filteredProduct('unisex', [
-        filteredVariant({ state: 'likenew', availabilityStatus: 'available', price: 10 }),
-        filteredVariant({ state: 'new', availabilityStatus: 'available', price: 20 }),
-        filteredVariant({ state: 'openbox', availabilityStatus: 'available', price: 30 }),
-      ]),
-    ]
-    expect(homeCards(products, 'likenew', []).map((card) => card.state)).toEqual(['likenew'])
-    expect(homeCards(products, 'new', []).map((card) => card.state)).toEqual(['new'])
+    const product = filteredProduct('unisex', [
+      filteredVariant({ state: 'likenew', availabilityStatus: 'available', price: 10 }),
+      filteredVariant({ state: 'new', availabilityStatus: 'available', price: 20 }),
+      filteredVariant({ state: 'openbox', availabilityStatus: 'available', price: 30 }),
+    ])
+    expect(homeCards([product], null, []).map((card) => card.state)).toContain('likenew')
+    expect(homeCards([product], 'likenew', []).map((card) => card.state)).toEqual(['likenew'])
+    expect(homeCards([product], 'new', []).map((card) => card.state)).toEqual(['new'])
     expect(activeFilter('likenew', initialLabels)).toBe('likenew')
   })
 
@@ -1666,7 +1665,9 @@ describe('homeCards filters', () => {
     expect(homeCards([mixed], null, [])).toHaveLength(1)
     expect(homeCards([mixed], 'female', [])).toHaveLength(1)
     expect(homeCards([mixed], 'new', [])).toEqual([])
+    expect(homeCards([mixed], 'likenew', [])).toEqual([])
     expect(homeCards([mixed], 'openbox', [])).toEqual([])
+    expect(homeCards([mixed], 'used', [])).toEqual([])
   })
 
   it('CARD-11 offer filter: on_order cover when a variant matches; omit listing when none match', () => {
