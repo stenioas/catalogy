@@ -1593,6 +1593,7 @@ describe('homeCards filters', () => {
 
   it('CARD-11/CARD-12: labels likenew as Seminovo and filters likenew without mixing new', () => {
     expect(STATE_LABEL.likenew).toBe('Seminovo')
+    expect(Object.keys(STATE_LABEL)).toEqual(['new', 'likenew', 'openbox', 'used', 'defective'])
     const product = filteredProduct('unisex', [
       filteredVariant({ state: 'likenew', availabilityStatus: 'available', price: 10 }),
       filteredVariant({ state: 'new', availabilityStatus: 'available', price: 20 }),

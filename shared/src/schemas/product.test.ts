@@ -313,6 +313,12 @@ describe('ProductSchema availability and state tokens (VAR-07, VAR-08, VAR-102)'
     }
   })
 
+  it('stores variant states in new, likenew, openbox, used, defective order', () => {
+    expect(
+      ProductSchema.shape.listings.element.out.shape.variants.element.shape.state.unwrap().options,
+    ).toEqual(['new', 'likenew', 'openbox', 'used', 'defective'])
+  })
+
   it.each(['Novo', 'Openbox', 'Usado', 'Com defeito', 'refurbished'])('rejects state %s', (state) => {
     expect(
       ProductSchema.safeParse(
