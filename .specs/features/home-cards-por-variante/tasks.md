@@ -119,6 +119,8 @@ T7, depois T8, depois T9.
 
 ### T3: Emitir um card por variante de estoque
 
+**Status**: done
+
 **What**: `homeCards` emite um card por variante de estoque ou uma capa, filtra, ordena por `productTitle` e preserva o caminho legado.
 **Where**: `shared/src/catalog/listings.ts`
 **Depends on**: T2

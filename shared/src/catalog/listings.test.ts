@@ -5,6 +5,7 @@ import * as listingModule from './listings.ts'
 import * as shared from '../index.ts'
 import {
   MISSING_LISTING_TEXT,
+  STATE_LABEL,
   activeFilter,
   activeSection,
   canVariantRepresentCard,
@@ -17,8 +18,24 @@ import {
   shareMessage,
   variantQuery,
   variantQueue,
+  type CatalogCard,
   type ListingView,
 } from './listings.ts'
+
+function cardBase(
+  partial: Omit<CatalogCard, 'productTitle' | 'state' | 'cover'> & {
+    productTitle?: string
+    state?: CatalogCard['state']
+    cover?: boolean
+  },
+): CatalogCard {
+  return {
+    productTitle: partial.productTitle ?? partial.title,
+    state: partial.state ?? 'new',
+    cover: partial.cover ?? false,
+    ...partial,
+  }
+}
 
 const img = 'watch.jpg'
 
@@ -302,6 +319,18 @@ function listingOf(id: string, extras: Partial<Listing> = {}): Listing {
   }
 }
 
+/** Listing without top-level availabilityStatus (modern card-per-variant path). */
+function modernListingOf(id: string, extras: Partial<Listing> = {}): Listing {
+  const listing = {
+    id,
+    state: 'new' as const,
+    images: [img],
+    variants: [variantOf(100)],
+    ...extras,
+  }
+  return listing as Listing
+}
+
 function productOf(
   slug: string,
   title: string,
@@ -410,10 +439,10 @@ describe('homeCards', () => {
       'seculus',
       'Seculus',
       [
-        listingOf(listingId, {
-          availabilityStatus: status,
+        modernListingOf(listingId, {
           variants: [
             variantOf(50, {
+              availabilityStatus: status,
               mainImage: 'caro.jpg',
               axes: [{ axisId: 'cor', valueId: 'preto' }],
             }),
@@ -423,6 +452,7 @@ describe('homeCards', () => {
               axes: [{ axisId: 'cor', valueId: 'amarelo' }],
             }),
             variantOf(12, {
+              availabilityStatus: status,
               mainImage: 'barato.jpg',
               listPrice: 30,
               axes: [{ axisId: 'cor', valueId: 'azul' }],
@@ -434,13 +464,29 @@ describe('homeCards', () => {
     )
   }
 
-  it('chooses the lowest price among variants whose orderable is not false', () => {
-    const available = homeCards([pricedListing('available')], 'available', [])
+  it('emits one card per stock variant with price, mainImage, pageTitle path and productTitle', () => {
+    const available = homeCards([pricedListing('available')], null, [])
     expect(available).toEqual([
-      {
+      cardBase({
         slug: 'seculus',
         listingId: 'novo',
-        title: 'Seculus',
+        title: 'Seculus Preto fosco',
+        productTitle: 'Seculus',
+        image: 'caro.jpg',
+        price: 50,
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'available',
+        statusLabel: 'Disponível',
+        path: '/product/seculus/novo?v=preto',
+        state: 'new',
+        cover: false,
+      }),
+      cardBase({
+        slug: 'seculus',
+        listingId: 'novo',
+        title: 'Seculus Az',
+        productTitle: 'Seculus',
         image: 'barato.jpg',
         price: 12,
         listPrice: 30,
@@ -449,16 +495,32 @@ describe('homeCards', () => {
         availabilityStatus: 'available',
         statusLabel: 'Disponível',
         path: '/product/seculus/novo?v=azul',
-      },
+        state: 'new',
+        cover: false,
+      }),
     ])
-    expect(available[0].title).not.toContain('Az')
-    expect(available[0].title).not.toContain('Preto fosco')
 
-    expect(homeCards([pricedListing('coming_soon')], 'coming-soon', [])).toEqual([
-      {
+    expect(homeCards([pricedListing('coming_soon')], null, [])).toEqual([
+      cardBase({
         slug: 'seculus',
         listingId: 'breve',
-        title: 'Seculus',
+        title: 'Seculus Preto fosco',
+        productTitle: 'Seculus',
+        image: 'caro.jpg',
+        price: 50,
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'coming_soon',
+        statusLabel: 'Chega em breve',
+        path: '/product/seculus/breve?v=preto',
+        state: 'new',
+        cover: false,
+      }),
+      cardBase({
+        slug: 'seculus',
+        listingId: 'breve',
+        title: 'Seculus Az',
+        productTitle: 'Seculus',
         image: 'barato.jpg',
         price: 12,
         listPrice: 30,
@@ -467,11 +529,13 @@ describe('homeCards', () => {
         availabilityStatus: 'coming_soon',
         statusLabel: 'Chega em breve',
         path: '/product/seculus/breve?v=azul',
-      },
+        state: 'new',
+        cover: false,
+      }),
     ])
   })
 
-  it('breaks a lowest-price tie with the earlier variant in listing.variants', () => {
+  it('keeps both stock variants when prices tie, in listing.variants order', () => {
     const tiedOffer = {
       text: 'Primeiro do arquivo',
       background: '#111111',
@@ -482,17 +546,20 @@ describe('homeCards', () => {
       'seculus',
       'Seculus',
       [
-        listingOf('novo', {
+        modernListingOf('novo', {
           variants: [
             variantOf(40, {
+              availabilityStatus: 'available',
               mainImage: 'caro.jpg',
               axes: [{ axisId: 'cor', valueId: 'preto' }],
             }),
             variantOf(15, {
+              availabilityStatus: 'available',
               mainImage: 'primeiro.jpg',
               axes: [{ axisId: 'cor', valueId: 'azul' }],
             }),
             variantOf(15, {
+              availabilityStatus: 'available',
               mainImage: 'segundo.jpg',
               axes: [{ axisId: 'cor', valueId: 'verde' }],
             }),
@@ -502,11 +569,27 @@ describe('homeCards', () => {
       { axes: [color] },
     )
 
-    expect(homeCards([product], 'available', [])).toEqual([
-      {
+    expect(homeCards([product], null, [])).toEqual([
+      cardBase({
         slug: 'seculus',
         listingId: 'novo',
-        title: 'Seculus',
+        title: 'Seculus Preto fosco',
+        productTitle: 'Seculus',
+        image: 'caro.jpg',
+        price: 40,
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'available',
+        statusLabel: 'Disponível',
+        path: '/product/seculus/novo?v=preto',
+        state: 'new',
+        cover: false,
+      }),
+      cardBase({
+        slug: 'seculus',
+        listingId: 'novo',
+        title: 'Seculus Az',
+        productTitle: 'Seculus',
         image: 'primeiro.jpg',
         price: 15,
         campaign: null,
@@ -514,23 +597,42 @@ describe('homeCards', () => {
         availabilityStatus: 'available',
         statusLabel: 'Disponível',
         path: '/product/seculus/novo?v=azul',
-      },
+        state: 'new',
+        cover: false,
+      }),
+      cardBase({
+        slug: 'seculus',
+        listingId: 'novo',
+        title: 'Seculus Verde',
+        productTitle: 'Seculus',
+        image: 'segundo.jpg',
+        price: 15,
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'available',
+        statusLabel: 'Disponível',
+        path: '/product/seculus/novo?v=verde',
+        state: 'new',
+        cover: false,
+      }),
     ])
   })
 
-  it('uses the listing cover and omits v when every orderable price is the same', () => {
+  it('emits one card per stock variant even when every orderable price is the same', () => {
     const product = productOf(
       'seculus',
       'Seculus',
       [
-        listingOf('novo', {
+        modernListingOf('novo', {
           images: ['capa.jpg', 'azul.jpg', 'verde.jpg'],
           variants: [
             variantOf(15, {
+              availabilityStatus: 'available',
               mainImage: 'azul.jpg',
               axes: [{ axisId: 'cor', valueId: 'azul' }],
             }),
             variantOf(15, {
+              availabilityStatus: 'available',
               mainImage: 'verde.jpg',
               axes: [{ axisId: 'cor', valueId: 'verde' }],
             }),
@@ -540,19 +642,37 @@ describe('homeCards', () => {
       { axes: [color] },
     )
 
-    expect(homeCards([product], 'available', [])).toEqual([
-      {
+    expect(homeCards([product], null, [])).toEqual([
+      cardBase({
         slug: 'seculus',
         listingId: 'novo',
-        title: 'Seculus',
-        image: 'capa.jpg',
+        title: 'Seculus Az',
+        productTitle: 'Seculus',
+        image: 'azul.jpg',
         price: 15,
         campaign: null,
         offers: [],
         availabilityStatus: 'available',
         statusLabel: 'Disponível',
-        path: '/product/seculus/novo',
-      },
+        path: '/product/seculus/novo?v=azul',
+        state: 'new',
+        cover: false,
+      }),
+      cardBase({
+        slug: 'seculus',
+        listingId: 'novo',
+        title: 'Seculus Verde',
+        productTitle: 'Seculus',
+        image: 'verde.jpg',
+        price: 15,
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'available',
+        statusLabel: 'Disponível',
+        path: '/product/seculus/novo?v=verde',
+        state: 'new',
+        cover: false,
+      }),
     ])
   })
 
@@ -583,17 +703,20 @@ describe('homeCards', () => {
       ),
     ]
     expect(homeCards(products, 'on-order', [])).toEqual([
-      {
+      cardBase({
         slug: 'seculus',
         listingId: 'encomenda',
         title: 'Seculus',
+        productTitle: 'Seculus',
         image: img,
         campaign: null,
         offers: [],
         availabilityStatus: 'on_order',
         statusLabel: 'Sob encomenda',
         path: '/product/seculus/encomenda',
-      },
+        state: 'new',
+        cover: true,
+      }),
     ])
     expect(homeCards(products, 'all', [])).toEqual([])
   })
@@ -605,30 +728,40 @@ describe('homeCards', () => {
         listingOf('breve', { availabilityStatus: 'coming_soon', state: 'used' }),
       ]),
     ]
-    expect(homeCards(products, 'available', [])[0]).toEqual({
-      slug: 'av',
-      listingId: 'av',
-      title: 'Av',
-      image: img,
-      price: 100,
-      campaign: null,
-      offers: [],
-      availabilityStatus: 'available',
-      statusLabel: 'Disponível',
-      path: '/product/av/av',
-    })
-    expect(homeCards(products, 'coming-soon', [])[0]).toEqual({
-      slug: 'breve',
-      listingId: 'breve',
-      title: 'Breve',
-      image: img,
-      price: 100,
-      campaign: null,
-      offers: [],
-      availabilityStatus: 'coming_soon',
-      statusLabel: 'Chega em breve',
-      path: '/product/breve/breve',
-    })
+    expect(homeCards(products, 'available', [])[0]).toEqual(
+      cardBase({
+        slug: 'av',
+        listingId: 'av',
+        title: 'Av',
+        productTitle: 'Av',
+        image: img,
+        price: 100,
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'available',
+        statusLabel: 'Disponível',
+        path: '/product/av/av',
+        state: 'new',
+        cover: true,
+      }),
+    )
+    expect(homeCards(products, 'coming-soon', [])[0]).toEqual(
+      cardBase({
+        slug: 'breve',
+        listingId: 'breve',
+        title: 'Breve',
+        productTitle: 'Breve',
+        image: img,
+        price: 100,
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'coming_soon',
+        statusLabel: 'Chega em breve',
+        path: '/product/breve/breve',
+        state: 'new',
+        cover: true,
+      }),
+    )
     expect(homeCards(products, 'available', [])[0].statusLabel).not.toBe('Indisponível')
   })
 
@@ -717,10 +850,11 @@ describe('homeCards', () => {
       ]),
     ]
     const expected = [
-      {
+      cardBase({
         slug: 'alfa',
         listingId: 'a',
         title: 'Águia',
+        productTitle: 'Águia',
         image: img,
         price: 100,
         campaign: null,
@@ -728,11 +862,14 @@ describe('homeCards', () => {
         availabilityStatus: 'available',
         statusLabel: 'Disponível',
         path: '/product/alfa/a',
-      },
-      {
+        state: 'new',
+        cover: true,
+      }),
+      cardBase({
         slug: 'meio',
         listingId: 'breve',
         title: 'bola',
+        productTitle: 'bola',
         image: img,
         price: 100,
         campaign: null,
@@ -740,7 +877,9 @@ describe('homeCards', () => {
         availabilityStatus: 'coming_soon',
         statusLabel: 'Chega em breve',
         path: '/product/meio/breve',
-      },
+        state: 'new',
+        cover: true,
+      }),
     ]
     expect(homeCards(products, null, [])).toEqual(expected)
     expect(homeCards(products, 'all', [])).toEqual(expected)
@@ -748,17 +887,20 @@ describe('homeCards', () => {
     expect(homeCards(products, 'available', []).map((card) => card.listingId)).toEqual(['a'])
     expect(sectionHasCards(products, 'all')).toBe(true)
     expect(homeCards(products, 'on-order', [])).toEqual([
-      {
+      cardBase({
         slug: 'zulu',
         listingId: 'z',
         title: 'Zebra',
+        productTitle: 'Zebra',
         image: 'capa-zebra.jpg',
         campaign: null,
         offers: [],
         availabilityStatus: 'on_order',
         statusLabel: 'Sob encomenda',
         path: '/product/zulu/z',
-      },
+        state: 'new',
+        cover: true,
+      }),
     ])
   })
 
@@ -819,21 +961,24 @@ describe('homeCards', () => {
     const stored = structuredClone(products)
 
     expect(homeCards(products, 'on-order', [])).toEqual([
-      {
+      cardBase({
         slug: 'curren',
         listingId: 'encomenda',
         title: 'Curren',
+        productTitle: 'Curren',
         image: 'capa.jpg',
         campaign: null,
         offers: [],
         availabilityStatus: 'on_order',
         statusLabel: 'Sob encomenda',
         path: '/product/curren/encomenda',
-      },
+        state: 'new',
+        cover: true,
+      }),
     ])
     expect(sectionHasCards(products, 'on-order')).toBe(true)
     expect(homeCards(products, 'all', []).map((card) => card.listingId)).toEqual(['caminho'])
-    expect(homeCards(products, 'coming-soon', [])[0]?.path).toBe('/product/curren/caminho')
+    expect(homeCards(products, 'coming-soon', [])[0]?.path).toContain('/product/curren/caminho')
     expect(homeCards(products, 'coming-soon', [])[0]?.image).toBe(img)
 
     const orderView = requireOpen(listingByPath(products, 'curren', 'encomenda', 'verde', []))
@@ -876,17 +1021,20 @@ describe('homeCards', () => {
     ]
 
     expect(homeCards(products, 'on-order', [])).toEqual([
-      {
+      cardBase({
         slug: 'curren',
         listingId: 'encomenda',
         title: 'Curren',
+        productTitle: 'Curren',
         image: img,
         campaign: null,
         offers: [],
         availabilityStatus: 'on_order',
         statusLabel: 'Sob encomenda',
         path: '/product/curren/encomenda',
-      },
+        state: 'new',
+        cover: true,
+      }),
     ])
     expect(sectionHasCards(products, 'on-order')).toBe(true)
     expect(homeCards(products, 'all', []).map((card) => card.listingId)).toEqual(['caminho'])
@@ -894,6 +1042,57 @@ describe('homeCards', () => {
     expect(opened.price).toBe(10)
     expect(opened.title).toBe('Curren Preto fosco')
     expect(opened.availabilityStatus).toBe('on_order')
+  })
+
+  it('CARD-13/CARD-14: sorts by productTitle then variant index for the same listing', () => {
+    const color = {
+      id: 'cor',
+      label: 'Cor',
+      values: [
+        { id: 'a', value: 'A' },
+        { id: 'b', value: 'B' },
+      ],
+    }
+    const product = productOf(
+      'tomi',
+      'Tomi T301',
+      [
+        modernListingOf('main', {
+          variants: [
+            variantOf(10, {
+              availabilityStatus: 'available',
+              axes: [{ axisId: 'cor', valueId: 'a' }],
+            }),
+            variantOf(11, {
+              availabilityStatus: 'available',
+              axes: [{ axisId: 'cor', valueId: 'b' }],
+            }),
+          ],
+        }),
+      ],
+      { axes: [color] },
+    )
+    const titles = homeCards([product], null, []).map((card) => card.title)
+    expect(titles).toEqual(['Tomi T301 A', 'Tomi T301 B'])
+    expect(homeCards([product], null, []).every((card) => card.productTitle === 'Tomi T301')).toBe(
+      true,
+    )
+  })
+
+  it('CARD-14 legacy: keeps one card from listing-level availabilityStatus fixtures', () => {
+    const legacy = productOf('legacy', 'Legacy', [
+      listingOf('item', {
+        availabilityStatus: 'available',
+        variants: [
+          variantOf(50, { axes: [{ axisId: 'cor', valueId: 'a' }] }),
+          variantOf(10, { axes: [{ axisId: 'cor', valueId: 'b' }] }),
+        ],
+      }),
+    ], {
+      axes: [{ id: 'cor', label: 'Cor', values: [{ id: 'a', value: 'A' }, { id: 'b', value: 'B' }] }],
+    })
+    expect(homeCards([legacy], 'available', [])).toHaveLength(1)
+    expect(homeCards([legacy], 'available', [])[0]?.price).toBe(10)
   })
 
   it('keeps an on-order variant when the matching stock listing is disabled', () => {
@@ -1029,7 +1228,7 @@ describe('homeCards filters', () => {
     expect(filterHasCards([product], 'new', [])).toBe(false)
   })
 
-  it('applies the exact truncated 20 percent discount boundary and excludes on-order variants', () => {
+  it('applies the exact truncated 20 percent discount boundary and includes on-order cover when the variant matches', () => {
     const passing = filteredProduct('unisex', [
       filteredVariant({
         availabilityStatus: 'available',
@@ -1060,7 +1259,12 @@ describe('homeCards filters', () => {
 
     expect(
       homeCards([passing, below, onOrder], 'discount-20', initialLabels).map((card) => card.slug),
-    ).toEqual(['watch-unisex'])
+    ).toEqual(['watch-unisex', 'on-order'])
+    expect(
+      homeCards([passing, below, onOrder], 'discount-20', initialLabels).find(
+        (card) => card.slug === 'on-order',
+      ),
+    ).toMatchObject({ cover: true, campaign: null, offers: [] })
   })
 
   it('matches female and male audiences through unisex, excluding child and missing audience', () => {
@@ -1123,15 +1327,10 @@ describe('homeCards filters', () => {
       }),
     ])
 
-    expect(homeCards([product], null, [])).toHaveLength(1)
-    expect(homeCards([product], null, [])[0]).toMatchObject({
-      price: 20,
-      availabilityStatus: 'available',
-      statusLabel: 'Disponível',
-      campaign: null,
-      offers: [],
-    })
-    expect(homeCards([product], 'female', [])[0]?.price).toBe(20)
+    expect(homeCards([product], null, [])).toHaveLength(2)
+    expect(homeCards([product], null, []).map((card) => card.price)).toEqual([20, 50])
+    expect(homeCards([product], 'female', [])).toHaveLength(2)
+    expect(homeCards([product], 'female', []).map((card) => card.price)).toEqual([20, 50])
     const male = filteredProduct('male', [
       filteredVariant({
         state: 'new',
@@ -1150,12 +1349,16 @@ describe('homeCards filters', () => {
         price: 20,
       }),
     ])
-    expect(homeCards([male], 'male', [])[0]?.price).toBe(20)
-    expect(homeCards([product], 'new', [])[0]).toMatchObject({
-      price: 50,
-      availabilityStatus: 'coming_soon',
-      statusLabel: 'Chega em breve',
-    })
+    expect(homeCards([male], 'male', []).map((card) => card.price)).toEqual([20, 50])
+    expect(homeCards([product], 'new', [])).toEqual([
+      expect.objectContaining({
+        price: 50,
+        availabilityStatus: 'coming_soon',
+        statusLabel: 'Chega em breve',
+        state: 'new',
+        cover: false,
+      }),
+    ])
   })
 
   it('limits the card pool to the variants that match discount, openbox, and used', () => {
@@ -1271,7 +1474,7 @@ describe('homeCards filters', () => {
     ).toEqual(['with-offer'])
   })
 
-  it('LBL-41: picks the cheapest variant that matches a label filter', () => {
+  it('LBL-41: emits one card per stock variant that matches a label filter', () => {
     const product = filteredProduct('unisex', [
       filteredVariant({
         state: 'new',
@@ -1293,7 +1496,9 @@ describe('homeCards filters', () => {
       }),
     ])
 
-    expect(homeCards([product], 'discount-20', initialLabels)[0]?.price).toBe(50)
+    expect(homeCards([product], 'discount-20', initialLabels).map((card) => card.price)).toEqual([
+      80, 70, 50,
+    ])
   })
 
   it('LBL-43: an unknown label id in the query falls back to Todos without extra filtering', () => {
@@ -1338,21 +1543,27 @@ describe('homeCards filters', () => {
       slug: 'no-price',
     }
 
-    expect(homeCards([tied], null, [])[0]).toMatchObject({
-      image: 'cover.jpg',
-      price: 40,
-    })
-    expect(homeCards([noPrice], null, [])[0]).toEqual({
-      slug: 'no-price',
-      listingId: 'main-listing',
-      title: 'Watch',
-      image: 'cover.jpg',
-      campaign: null,
-      offers: [],
-      availabilityStatus: 'on_order',
-      statusLabel: 'Sob encomenda',
-      path: '/product/no-price/main-listing',
-    })
+    expect(homeCards([tied], null, [])).toHaveLength(2)
+    expect(homeCards([tied], null, []).map((card) => card.image)).toEqual([
+      'variant.jpg',
+      'variant.jpg',
+    ])
+    expect(homeCards([noPrice], null, [])[0]).toEqual(
+      cardBase({
+        slug: 'no-price',
+        listingId: 'main-listing',
+        title: 'Watch',
+        productTitle: 'Watch',
+        image: 'cover.jpg',
+        campaign: null,
+        offers: [],
+        availabilityStatus: 'on_order',
+        statusLabel: 'Sob encomenda',
+        path: '/product/no-price/main-listing',
+        state: 'new',
+        cover: true,
+      }),
+    )
   })
 
   it('identifies the card with v when the axes repeat', () => {
@@ -1366,12 +1577,118 @@ describe('homeCards filters', () => {
       filteredVariant({
         axes: [{ axisId: 'color', valueId: 'steel' }],
         state: 'new',
-        availabilityStatus: 'on_order',
+        availabilityStatus: 'available',
+        price: 40,
       }),
     ])
     product.axes = [{ id: 'color', label: 'Cor', values: [{ id: 'steel', value: 'Steel' }] }]
 
-    expect(homeCards([product], 'new', [])[0]?.path).toBe('/product/watch-unisex/main-listing?v=steel')
+    expect(homeCards([product], 'new', []).map((card) => card.path)).toEqual([
+      '/product/watch-unisex/main-listing?v=steel',
+    ])
+    expect(homeCards([product], 'used', [])).toEqual([
+      expect.objectContaining({ path: '/product/watch-unisex/main-listing?v=steel', state: 'used' }),
+    ])
+  })
+
+  it('CARD-11/CARD-12: labels likenew as Seminovo and filters likenew without mixing new', () => {
+    expect(STATE_LABEL.likenew).toBe('Seminovo')
+    const products = [
+      filteredProduct('unisex', [
+        filteredVariant({ state: 'likenew', availabilityStatus: 'available', price: 10 }),
+        filteredVariant({ state: 'new', availabilityStatus: 'available', price: 20 }),
+        filteredVariant({ state: 'openbox', availabilityStatus: 'available', price: 30 }),
+      ]),
+    ]
+    expect(homeCards(products, 'likenew', []).map((card) => card.state)).toEqual(['likenew'])
+    expect(homeCards(products, 'new', []).map((card) => card.state)).toEqual(['new'])
+    expect(activeFilter('likenew', initialLabels)).toBe('likenew')
+  })
+
+  it('CARD-04/CARD-05: hides on_order siblings when stock is available or coming_soon', () => {
+    const product = filteredProduct('unisex', [
+      filteredVariant({ availabilityStatus: 'available', price: 10 }),
+      filteredVariant({ availabilityStatus: 'on_order', price: 5 }),
+      filteredVariant({ availabilityStatus: 'coming_soon', price: 15 }),
+      filteredVariant({ availabilityStatus: 'on_order', price: 8 }),
+    ])
+    expect(homeCards([product], null, [])).toHaveLength(2)
+    expect(homeCards([product], null, []).map((card) => card.availabilityStatus)).toEqual([
+      'available',
+      'coming_soon',
+    ])
+  })
+
+  it('CARD-07/CARD-08: on_order-only listings emit a cover without price, campaign or offers', () => {
+    const product = filteredProduct('unisex', [
+      filteredVariant({ availabilityStatus: 'on_order' }),
+      filteredVariant({ availabilityStatus: 'on_order', axes: [{ axisId: 'color', valueId: 'a' }] }),
+    ])
+    product.axes = [{ id: 'color', label: 'Cor', values: [{ id: 'a', value: 'A' }] }]
+    const [card] = homeCards([product], null, [])
+    expect(card).toMatchObject({
+      title: 'Watch',
+      productTitle: 'Watch',
+      cover: true,
+      availabilityStatus: 'on_order',
+      path: '/product/watch-unisex/main-listing',
+    })
+    expect(card.price).toBeUndefined()
+    expect(card.campaign).toBeNull()
+    expect(card.offers).toEqual([])
+    expect(card.path).not.toContain('?v=')
+  })
+
+  it('CARD-06/CARD-edge: defective variants never appear and do not remove an on_order cover alone', () => {
+    const product = filteredProduct('unisex', [
+      filteredVariant({ state: 'defective', availabilityStatus: 'available', price: 1 }),
+      filteredVariant({ availabilityStatus: 'on_order' }),
+    ])
+    const cards = homeCards([product], null, [])
+    expect(cards).toHaveLength(1)
+    expect(cards[0]?.cover).toBe(true)
+    expect(homeCards([product], 'new', [])).toHaveLength(1)
+    expect(homeCards([product], null, []).map((card) => card.state)).not.toContain('defective')
+  })
+
+  it('CARD-12 filters: single-state cover enters that state filter; mixed-state cover stays on Todos only', () => {
+    const uniform = filteredProduct('unisex', [
+      filteredVariant({ state: 'likenew', availabilityStatus: 'on_order' }),
+      filteredVariant({ state: 'likenew', availabilityStatus: 'on_order', price: 10 }),
+    ])
+    const mixed = filteredProduct('female', [
+      filteredVariant({ state: 'new', availabilityStatus: 'on_order' }),
+      filteredVariant({ state: 'openbox', availabilityStatus: 'on_order' }),
+    ])
+    mixed.slug = 'mixed'
+    expect(homeCards([uniform], 'likenew', [])).toHaveLength(1)
+    expect(homeCards([uniform], 'likenew', [])[0]?.cover).toBe(true)
+    expect(homeCards([mixed], null, [])).toHaveLength(1)
+    expect(homeCards([mixed], 'female', [])).toHaveLength(1)
+    expect(homeCards([mixed], 'new', [])).toEqual([])
+    expect(homeCards([mixed], 'openbox', [])).toEqual([])
+  })
+
+  it('CARD-11 offer filter: on_order cover when a variant matches; omit listing when none match', () => {
+    const matches = filteredProduct('unisex', [
+      filteredVariant({
+        availabilityStatus: 'on_order',
+        price: 80,
+        listPrice: 100,
+      }),
+    ])
+    const misses = filteredProduct('male', [
+      filteredVariant({
+        availabilityStatus: 'on_order',
+        price: 100,
+        listPrice: 100,
+      }),
+    ])
+    misses.slug = 'full'
+    expect(
+      homeCards([matches, misses], 'discount-20', initialLabels).map((card) => card.slug),
+    ).toEqual(['watch-unisex'])
+    expect(homeCards([misses], 'discount-20', initialLabels)).toEqual([])
   })
 })
 

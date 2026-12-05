@@ -197,20 +197,20 @@ O resultado é um card por variante encomendável em estoque, com o título da f
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| CARD-01 | P1: Card por variante em estoque | Tasks | Pending |
-| CARD-02 | P1: Card por variante em estoque | Tasks | Pending |
-| CARD-03 | P1: Card por variante em estoque | Tasks | Pending |
-| CARD-04 | P1: Card por variante em estoque | Tasks | Pending |
-| CARD-05 | P1: Card por variante em estoque | Tasks | Pending |
-| CARD-06 | P1: Card por variante em estoque | Tasks | Pending |
-| CARD-07 | P1: Capa de sob encomenda | Tasks | Pending |
-| CARD-08 | P1: Capa de sob encomenda | Tasks | Pending |
+| CARD-01 | P1: Card por variante em estoque | Tasks | Done in T3 |
+| CARD-02 | P1: Card por variante em estoque | Tasks | Done in T3 |
+| CARD-03 | P1: Card por variante em estoque | Tasks | Done in T3 |
+| CARD-04 | P1: Card por variante em estoque | Tasks | Done in T3 |
+| CARD-05 | P1: Card por variante em estoque | Tasks | Done in T3 |
+| CARD-06 | P1: Card por variante em estoque | Tasks | Done in T3 |
+| CARD-07 | P1: Capa de sob encomenda | Tasks | Done in T3 |
+| CARD-08 | P1: Capa de sob encomenda | Tasks | Done in T3 |
 | CARD-09 | P1: Estado Seminovo | Tasks | Done in T1 |
 | CARD-10 | P1: Estado Seminovo | Tasks | Done in T2 |
-| CARD-11 | P1: Filtros da home | Tasks | Pending |
-| CARD-12 | P1: Filtros da home | Tasks | Pending |
-| CARD-13 | P1: Ordem dos cards | Tasks | Pending |
-| CARD-14 | P1: Ordem dos cards | Tasks | Pending |
+| CARD-11 | P1: Filtros da home | Tasks | Done in T3 |
+| CARD-12 | P1: Filtros da home | Tasks | Done in T3 |
+| CARD-13 | P1: Ordem dos cards | Tasks | Done in T3 |
+| CARD-14 | P1: Ordem dos cards | Tasks | Done in T3 |
 | CARD-15 | P2: Selo, título e ficha | Tasks | Pending |
 | CARD-16 | P2: Selo, título e ficha | Tasks | Pending |
 | CARD-17 | P2: Contrato escrito | Tasks | Pending |

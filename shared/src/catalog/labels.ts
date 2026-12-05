@@ -210,3 +210,36 @@ export function resolveLabels(
 
   return { campaign, offers }
 }
+
+/** Label filter eligibility for on_order cover cards (display still omits labels). */
+export function variantMatchesFilterableLabel(
+  labels: Label[],
+  listing: Listing,
+  variant: Variant,
+  filterId: string,
+): boolean {
+  const label = labels.find((item) => item.id === filterId)
+  if (label === undefined || !label.enabled || !label.filterable) {
+    return false
+  }
+  if (isLabelDisabled(filterId, listing, variant)) {
+    return false
+  }
+  if (effectiveAvailability(variant) === 'on_order') {
+    if (label.type === 'campaign') {
+      return true
+    }
+    if (label.type === 'offer' && label.trigger.kind === 'discount-at-least') {
+      return discountAtLeastFires(variant, label.trigger.percent)
+    }
+    return false
+  }
+  const resolved = resolveLabels(labels, listing, variant)
+  if (label.type === 'campaign') {
+    return resolved.campaign?.id === filterId
+  }
+  if (label.type === 'offer') {
+    return resolved.offers.some((offer) => offer.id === filterId)
+  }
+  return false
+}

@@ -2,6 +2,7 @@ import { compareTitles } from '../money.ts'
 import type { Listing, Product, Variant } from '../schemas/product.ts'
 import {
   resolveLabels,
+  variantMatchesFilterableLabel,
   type Label,
   type ResolvedOffer,
   type ResolvedCampaign,
@@ -75,7 +76,7 @@ export type VariantResolutionQuery = {
   availability: string | null
 }
 
-const STATE_IDS = ['new', 'openbox', 'used', 'defective'] as const
+const STATE_IDS = ['new', 'likenew', 'openbox', 'used', 'defective'] as const
 const AVAILABILITY_IDS = ['available', 'coming_soon', 'on_order'] as const
 
 function isState(value: string | null): value is (typeof STATE_IDS)[number] {
@@ -140,6 +141,7 @@ export const AVAILABILITY_LABEL = {
 
 export const STATE_LABEL = {
   new: 'Novo',
+  likenew: 'Seminovo',
   openbox: 'Openbox',
   used: 'Usado',
   defective: 'Com defeito',
@@ -174,6 +176,7 @@ export type CatalogCard = {
   slug: string
   listingId: string
   title: string
+  productTitle: string
   image: string
   price?: number
   listPrice?: number
@@ -182,9 +185,11 @@ export type CatalogCard = {
   availabilityStatus: ReturnType<typeof effectiveAvailability>
   statusLabel: string
   path: string
+  state: ReturnType<typeof effectiveState>
+  cover: boolean
 }
 
-type SortableCard = CatalogCard & { listingIndex: number }
+type SortableCard = CatalogCard & { listingIndex: number; variantIndex: number }
 
 function isSectionId(value: string | null): value is SectionId {
   return SECTION_IDS.some((id) => id === value)
@@ -280,6 +285,71 @@ function valueIdsInAxisOrder(product: Product, variant: Variant): string[] {
   })
 }
 
+function cardTitle(product: Product, variant: Variant): string {
+  if (product.axes.length === 0) return product.title
+  return pageTitle(product, variant)
+}
+
+function variantIndexInListing(listing: Listing, variant: Variant): number {
+  return listing.variants.indexOf(variant)
+}
+
+function toStockVariantCard(
+  product: Product,
+  listing: Listing,
+  variant: Variant,
+  listingIndex: number,
+  variantIndex: number,
+  labels: Label[],
+): SortableCard {
+  const resolved = resolveLabels(labels, listing, variant)
+  const availabilityStatus = effectiveAvailability(variant)
+  const card: SortableCard = {
+    slug: product.slug,
+    listingId: listing.id,
+    title: cardTitle(product, variant),
+    productTitle: product.title,
+    image: variant.mainImage,
+    price: variant.price,
+    campaign: resolved.campaign,
+    offers: resolved.offers,
+    availabilityStatus,
+    statusLabel: AVAILABILITY_LABEL[availabilityStatus],
+    path: variantPath(product, listing, variant),
+    state: effectiveState(variant),
+    cover: false,
+    listingIndex,
+    variantIndex,
+  }
+  if (variant.listPrice !== undefined) card.listPrice = variant.listPrice
+  return card
+}
+
+function toCoverCard(
+  product: Product,
+  listing: Listing,
+  listingIndex: number,
+  variantIndex: number,
+  state: ReturnType<typeof effectiveState>,
+): SortableCard {
+  return {
+    slug: product.slug,
+    listingId: listing.id,
+    title: product.title,
+    productTitle: product.title,
+    image: listing.images[0] ?? '',
+    campaign: null,
+    offers: [],
+    availabilityStatus: 'on_order',
+    statusLabel: AVAILABILITY_LABEL.on_order,
+    path: listingPath(product.slug, listing.id, []),
+    state,
+    cover: true,
+    listingIndex,
+    variantIndex,
+  }
+}
+
 function toPricedCard(
   product: Product,
   listing: Listing,
@@ -289,22 +359,26 @@ function toPricedCard(
   labels: Label[],
 ): SortableCard {
   const resolved = resolveLabels(labels, listing, variant)
+  const availabilityStatus = effectiveAvailability(variant)
+  const legacyCover = useCover
   const card: SortableCard = {
     slug: product.slug,
     listingId: listing.id,
-    title: product.title,
-    image: useCover ? (listing.images[0] ?? '') : variant.mainImage,
+    title: legacyCover ? product.title : cardTitle(product, variant),
+    productTitle: product.title,
+    image: legacyCover ? (listing.images[0] ?? '') : variant.mainImage,
     price: variant.price,
     campaign: resolved.campaign,
     offers: resolved.offers,
-    availabilityStatus: effectiveAvailability(variant),
-    statusLabel: AVAILABILITY_LABEL[effectiveAvailability(variant)],
-    path: listingPath(
-      product.slug,
-      listing.id,
-      useCover ? [] : valueIdsInAxisOrder(product, variant),
-    ),
+    availabilityStatus,
+    statusLabel: AVAILABILITY_LABEL[availabilityStatus],
+    path: legacyCover
+      ? listingPath(product.slug, listing.id, [])
+      : variantPath(product, listing, variant),
+    state: effectiveState(variant),
+    cover: legacyCover,
     listingIndex,
+    variantIndex: variantIndexInListing(listing, variant),
   }
   if (variant.listPrice !== undefined) card.listPrice = variant.listPrice
   return card
@@ -323,13 +397,17 @@ function toUnpricedCard(
     slug: product.slug,
     listingId: listing.id,
     title: product.title,
+    productTitle: product.title,
     image: listing.images[0] ?? '',
     campaign: resolved.campaign,
     offers: resolved.offers,
     availabilityStatus,
     statusLabel: AVAILABILITY_LABEL[availabilityStatus],
     path: listingPath(product.slug, listing.id, []),
+    state: effectiveState(variant),
+    cover: true,
     listingIndex,
+    variantIndex: variantIndexInListing(listing, variant),
   }
 }
 
@@ -343,10 +421,11 @@ function compareCards(a: SortableCard, b: SortableCard): number {
   const byAvailability =
     AVAILABILITY_ORDER[a.availabilityStatus] - AVAILABILITY_ORDER[b.availabilityStatus]
   if (byAvailability !== 0) return byAvailability
-  const byTitle = compareTitles(a.title, b.title)
+  const byTitle = compareTitles(a.productTitle, b.productTitle)
   if (byTitle !== 0) return byTitle
   if (a.slug !== b.slug) return a.slug < b.slug ? -1 : 1
-  return a.listingIndex - b.listingIndex
+  if (a.listingIndex !== b.listingIndex) return a.listingIndex - b.listingIndex
+  return a.variantIndex - b.variantIndex
 }
 
 function hasLegacyListingCondition(products: Product[]): boolean {
@@ -378,23 +457,26 @@ function legacyOnOrderCard(
   listing: Listing,
   variant: Variant,
   listingIndex: number,
-  labels: Label[],
+  _labels: Label[],
 ): SortableCard {
   const legacy = listing as Listing & {
     availabilityStatus: ReturnType<typeof effectiveAvailability>
   }
-  const resolved = resolveLabels(labels, listing, variant)
   return {
     slug: product.slug,
     listingId: listing.id,
     title: product.title,
+    productTitle: product.title,
     image: listing.images[0] ?? '',
-    campaign: resolved.campaign,
-    offers: resolved.offers,
+    campaign: null,
+    offers: [],
     availabilityStatus: legacy.availabilityStatus,
     statusLabel: AVAILABILITY_LABEL[legacy.availabilityStatus],
     path: listingPath(product.slug, listing.id, []),
+    state: effectiveState(variant),
+    cover: true,
     listingIndex,
+    variantIndex: variantIndexInListing(listing, variant),
   }
 }
 
@@ -431,10 +513,58 @@ function legacyHomeCards(
     })
   }
   cards.sort(compareCards)
-  return cards.map(({ listingIndex: _listingIndex, ...card }) => card)
+  return cards.map(({ listingIndex: _listingIndex, variantIndex: _variantIndex, ...card }) => card)
 }
 
-const FIXED_FILTER_IDS = ['all', 'female', 'male', 'new', 'openbox', 'used'] as const
+function isEligibleCatalogVariant(variant: Variant): boolean {
+  return canVariantRepresentCard(variant) && effectiveState(variant) !== 'defective'
+}
+
+function stockVariantsForListing(listing: Listing): Variant[] {
+  return listing.variants.filter(
+    (variant) =>
+      isEligibleCatalogVariant(variant) &&
+      (effectiveAvailability(variant) === 'available' ||
+        effectiveAvailability(variant) === 'coming_soon'),
+  )
+}
+
+function eligibleVariantsForListing(listing: Listing): Variant[] {
+  return listing.variants.filter(isEligibleCatalogVariant)
+}
+
+function isStateFilter(filter: FilterId): filter is 'new' | 'likenew' | 'openbox' | 'used' {
+  return filter === 'new' || filter === 'likenew' || filter === 'openbox' || filter === 'used'
+}
+
+function coverMatchesStateFilter(listing: Listing, filter: FilterId): boolean {
+  if (filter === 'all' || filter === 'female' || filter === 'male') return true
+  if (!isStateFilter(filter)) return false
+  const eligible = eligibleVariantsForListing(listing)
+  if (eligible.length === 0) return false
+  const states = eligible.map((variant) => effectiveState(variant))
+  const first = states[0]!
+  if (!states.every((state) => state === first)) return false
+  return first === filter
+}
+
+function coverMatchesLabelFilter(
+  listing: Listing,
+  filter: string,
+  labels: Label[],
+): boolean {
+  if (!isFilterableLabelId(filter, labels)) return false
+  return eligibleVariantsForListing(listing).some((variant) =>
+    variantMatchesFilterableLabel(labels, listing, variant, filter),
+  )
+}
+
+function coverStateForListing(listing: Listing): ReturnType<typeof effectiveState> {
+  const eligible = eligibleVariantsForListing(listing)
+  return eligible[0] !== undefined ? effectiveState(eligible[0]) : 'new'
+}
+
+const FIXED_FILTER_IDS = ['all', 'female', 'male', 'new', 'likenew', 'openbox', 'used'] as const
 
 type FixedFilterId = (typeof FIXED_FILTER_IDS)[number]
 
@@ -481,22 +611,13 @@ function variantMatchesFilter(
   labels: Label[],
 ): boolean {
   if (!canVariantRepresentCard(variant)) return false
-  if (filter === 'new' || filter === 'openbox' || filter === 'used') {
+  if (isStateFilter(filter)) {
     return effectiveState(variant) === filter
   }
   if (isFilterableLabelId(filter, labels)) {
     return variantMatchesResolvedLabel(listing, variant, filter, labels)
   }
   return true
-}
-
-/** Every card-capable variant is on order, so a leftover price must not choose the landing variant. */
-function onOrderCoverListing(listing: Listing, pool: Variant[]): boolean {
-  const representable = listing.variants.filter(canVariantRepresentCard)
-  return (
-    pool.length === representable.length &&
-    representable.every((variant) => effectiveAvailability(variant) === 'on_order')
-  )
 }
 
 function productMatchesFilter(product: Product, filter: FilterId): boolean {
@@ -526,40 +647,40 @@ export function homeCards(
     if (!productMatchesFilter(product, resolved)) continue
     product.listings.forEach((listing, listingIndex) => {
       if (!canGenerateCard(listing)) return
-      const pool = listing.variants.filter((variant) =>
-        variantMatchesFilter(listing, variant, resolved, labels),
-      )
-      if (pool.length === 0) return
-      if (onOrderCoverListing(listing, pool)) {
-        cards.push(toUnpricedCard(product, listing, pool[0]!, listingIndex, labels))
+      const stock = stockVariantsForListing(listing)
+      if (stock.length > 0) {
+        stock.forEach((variant, variantIndex) => {
+          if (!variantMatchesFilter(listing, variant, resolved, labels)) return
+          cards.push(
+            toStockVariantCard(product, listing, variant, listingIndex, variantIndex, labels),
+          )
+        })
         return
       }
-      const priced = pool.filter((variant) => variant.price !== undefined)
-      if (priced.length === 0) {
-        const variant = pool[0]!
-        const card = toUnpricedCard(product, listing, variant, listingIndex, labels)
-        card.path = variantPath(product, listing, variant)
-        cards.push(card)
+      const eligible = eligibleVariantsForListing(listing)
+      if (eligible.length === 0) return
+      if (!eligible.some((variant) => effectiveAvailability(variant) === 'on_order')) return
+      if (isFilterableLabelId(resolved, labels)) {
+        if (!coverMatchesLabelFilter(listing, resolved, labels)) return
+        cards.push(
+          toCoverCard(
+            product,
+            listing,
+            listingIndex,
+            0,
+            coverStateForListing(listing),
+          ),
+        )
         return
       }
-      let variant = priced[0]!
-      for (const candidate of priced.slice(1)) {
-        if (candidate.price! < variant.price!) variant = candidate
-      }
-      const card = toPricedCard(
-        product,
-        listing,
-        variant,
-        listingIndex,
-        pricesAreUniform(priced),
-        labels,
+      if (!coverMatchesStateFilter(listing, resolved)) return
+      cards.push(
+        toCoverCard(product, listing, listingIndex, 0, coverStateForListing(listing)),
       )
-      card.path = variantPath(product, listing, variant)
-      cards.push(card)
     })
   }
   cards.sort(compareCards)
-  return cards.map(({ listingIndex: _listingIndex, ...card }) => card)
+  return cards.map(({ listingIndex: _listingIndex, variantIndex: _variantIndex, ...card }) => card)
 }
 
 export function filterHasCards(
