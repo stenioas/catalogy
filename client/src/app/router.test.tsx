@@ -165,9 +165,13 @@ describe('troca entre vitrine e produto', () => {
     expectRouteEnter()
     expect(screen.getByTestId('catalog-page-column')).toBeDefined()
     const card = screen.getAllByTestId('watch-card-link')[0]
-    const title = card.querySelector('h2')!.textContent!
+    const cardTitle = card.querySelector('h2')!.textContent!
     fireEvent.click(card)
-    expect(screen.getByRole('heading', { name: title })).toBeDefined()
+    expect(
+      screen.getByRole('heading', {
+        name: (name) => name === cardTitle || cardTitle.startsWith(`${name} `),
+      }),
+    ).toBeDefined()
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
     expect(screen.queryByRole('status', { name: 'Carregando' })).toBeNull()
     expectRouteEnter()
@@ -293,7 +297,7 @@ describe('rotas sem vendedor (SV-02, SV-03, SV-04, SV-05, SV-11)', () => {
     expect(matches![0].route.loader).toBeUndefined()
 
     const fetchMock = renderAt('/')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(screen.getByTestId('top-bar').querySelector('img')?.getAttribute('alt')).toBe(
       TOP_BAR_LOGO_ALT,
     )
@@ -304,12 +308,12 @@ describe('rotas sem vendedor (SV-02, SV-03, SV-04, SV-05, SV-11)', () => {
 
   it('mostra em /?seller=alexandre o mesmo catálogo de / (SV-02, SV-04)', async () => {
     renderAt('/')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     const catalogAtRoot = document.body.textContent
 
     cleanup()
     const fetchMock = renderAt('/?seller=alexandre')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(document.body.textContent).toBe(catalogAtRoot)
     expect(screen.queryByText(INCOMPLETE_LINK_MESSAGE)).toBeNull()
     expect(screen.getByTestId('top-bar').textContent).not.toContain('Alexandre')
@@ -318,12 +322,12 @@ describe('rotas sem vendedor (SV-02, SV-03, SV-04, SV-05, SV-11)', () => {
 
   it('trata /?seller=ninguem como a vitrine normal (SV-03, SV-04)', async () => {
     renderAt('/')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     const catalogAtRoot = document.body.textContent
 
     cleanup()
     const fetchMock = renderAt('/?seller=ninguem')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(document.body.textContent).toBe(catalogAtRoot)
     expect(screen.queryByText(INCOMPLETE_LINK_MESSAGE)).toBeNull()
     expect(didRequestSellers(fetchMock)).toBe(false)

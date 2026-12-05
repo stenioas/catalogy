@@ -69,7 +69,7 @@ describe('entrada da aplicação sem vendedor (SV-02, SV-03, SV-04, SV-05, SV-11
 
   it('abre / com a vitrine e sem buscar sellers.json (SV-05)', async () => {
     const fetchMock = await renderApp('/')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(screen.getByTestId('top-bar').querySelector('img')?.getAttribute('alt')).toBe(
       TOP_BAR_LOGO_ALT,
     )
@@ -80,12 +80,12 @@ describe('entrada da aplicação sem vendedor (SV-02, SV-03, SV-04, SV-05, SV-11
 
   it('mostra em /?seller=alexandre o mesmo catálogo de / (SV-02, SV-04)', async () => {
     await renderApp('/')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     const catalogAtRoot = document.body.textContent
 
     cleanup()
     const fetchMock = await renderApp('/?seller=alexandre')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(document.body.textContent).toBe(catalogAtRoot)
     expect(screen.queryByText(INCOMPLETE_LINK_MESSAGE)).toBeNull()
     expect(didRequestSellers(fetchMock)).toBe(false)
@@ -93,12 +93,12 @@ describe('entrada da aplicação sem vendedor (SV-02, SV-03, SV-04, SV-05, SV-11
 
   it('trata /?seller=ninguem como a vitrine normal (SV-03, SV-04)', async () => {
     await renderApp('/')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     const catalogAtRoot = document.body.textContent
 
     cleanup()
     const fetchMock = await renderApp('/?seller=ninguem')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(document.body.textContent).toBe(catalogAtRoot)
     expect(screen.queryByText(INCOMPLETE_LINK_MESSAGE)).toBeNull()
     expect(didRequestSellers(fetchMock)).toBe(false)
@@ -122,7 +122,7 @@ describe('entrada da aplicação sem vendedor (SV-02, SV-03, SV-04, SV-05, SV-11
   it('não mostra o botão de tema e permanece no claro em /?seller=alexandre', async () => {
     localStorage.setItem('theme:v1', 'dark')
     await renderApp('/?seller=alexandre')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(screen.queryByRole('button', { name: /Usar tema/ })).toBeNull()
     expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
@@ -169,7 +169,7 @@ describe('arranque PWA (PWA-19, PWA-20, PWA-21)', () => {
     })
     const fetchMock = await renderApp('/')
     await expect(register).toHaveBeenCalledWith('/sw.js')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(didRequestSellers(fetchMock)).toBe(false)
   })
 
@@ -183,7 +183,7 @@ describe('arranque PWA (PWA-19, PWA-20, PWA-21)', () => {
     })
     const fetchMock = await renderApp('/')
     expect(register).toHaveBeenCalledWith('/sw.js')
-    expect(await screen.findByText(watchTitle())).toBeDefined()
+    expect(await screen.findByText(watchTitle(), { exact: false })).toBeDefined()
     expect(didRequestSellers(fetchMock)).toBe(false)
   })
 })

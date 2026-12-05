@@ -490,8 +490,8 @@ describe('CatalogPage filters', () => {
     const group = screen.getByRole('group', { name: 'Filtros' })
     expect(within(group).getAllByRole('button').map((button) => button.textContent)).toEqual([
       'Todos',
-      'Black Friday',
-      'acima 20%',
+      'Oferta Imperdível!',
+      'Super Oferta',
       'Feminino',
       'Masculino',
       'Novos',
@@ -567,6 +567,7 @@ describe('CatalogPage filters', () => {
   })
 
   it('LBL-39: ?filter=black-friday lists only cards whose resolved campaign is black-friday', () => {
+    mockLabelsRef.current = parseLabels([campaignLabel(), offerLabel()])
     mockProductsRef.current = [
       catalogProduct({
         slug: 'with-campaign',
@@ -721,7 +722,7 @@ describe('CatalogPage filters', () => {
       }),
     ]
     const router = renderHome('/')
-    fireEvent.click(screen.getByRole('button', { name: 'acima 20%' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Super Oferta' }))
     expect(router.state.location.search).toBe('?filter=discount-20')
     fireEvent.click(screen.getByRole('button', { name: 'Masculino' }))
     expect(router.state.location.search).toBe('?filter=male')

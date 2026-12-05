@@ -734,16 +734,16 @@ describe('initial catalog in public/', () => {
       )
     }
 
-    it('LBL-10: ships black-friday and discount-20 enabled, filterable, with Gift and #000000 on #FFFFFF', () => {
+    it('LBL-10: ships the published campaign and discount offers', () => {
       const labels = publishedLabels()
-      expect(labels).toHaveLength(2)
+      expect(labels).toHaveLength(4)
 
       const campaign = labels.find((label) => label.id === 'black-friday')
       expect(campaign).toMatchObject({
         type: 'campaign',
-        enabled: true,
+        enabled: false,
         filterable: true,
-        icon: 'Gift',
+        icon: 'TicketPercent',
         background: '#000000',
         color: '#FFFFFF',
       })
@@ -753,30 +753,31 @@ describe('initial catalog in public/', () => {
         type: 'offer',
         enabled: true,
         filterable: true,
-        icon: 'Gift',
-        background: '#000000',
-        color: '#FFFFFF',
+        icon: 'BadgePercent',
+        background: '#FFEDE0',
+        color: '#ff6a00',
       })
     })
 
-    it('LBL-11: black-friday text and shortText are Black Friday', () => {
+    it('LBL-11: black-friday shortText is Black Friday and the stripe text names the deadline', () => {
       const campaign = publishedLabels().find(
         (label) => label.id === 'black-friday',
       )
       expect(campaign).toMatchObject({
         type: 'campaign',
-        text: 'Black Friday',
+        enabled: false,
+        text: 'Aproveite a Black Friday até 03/12 às 23:59',
         shortText: 'Black Friday',
       })
     })
 
-    it('LBL-12: discount-20 is discount priority 1, text acima 20%, trigger discount-at-least at 20%', () => {
+    it('LBL-12: discount-20 is discount priority 2, text Super Oferta, trigger discount-at-least at 20%', () => {
       const offer = publishedLabels().find((label) => label.id === 'discount-20')
       expect(offer).toMatchObject({
         type: 'offer',
         category: 'discount',
-        priority: 1,
-        text: 'acima 20%',
+        priority: 2,
+        text: 'Super Oferta',
         trigger: { kind: 'discount-at-least', percent: 20 },
       })
     })

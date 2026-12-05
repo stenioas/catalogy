@@ -163,7 +163,14 @@ describe('WatchCard (SV-13, SV-14)', () => {
     expect(cardLink.getAttribute('href')).not.toMatch(/seller=/)
   })
 
-  it.each(['new', 'openbox', 'used', 'defective'] as const)(
+  it('omits a home card when the only variant is defective', () => {
+    const product = baseProduct({
+      listings: [baseListing({ state: 'defective' })],
+    })
+    expect(homeCards([product], 'available', [])).toEqual([])
+  })
+
+  it.each(['new', 'openbox', 'used'] as const)(
     'keeps %s off the home card photo',
     (state) => {
       const product = baseProduct({
@@ -266,7 +273,7 @@ describe('WatchCard listing card rules (VAR-42–VAR-50)', () => {
     cleanup()
   })
 
-  it('uses product title on the card with no axis alias in the heading', () => {
+  it('uses the page title, including axis aliases, on a variant card', () => {
     const product = baseProduct({
       axes: [
         {
@@ -296,8 +303,7 @@ describe('WatchCard listing card rules (VAR-42–VAR-50)', () => {
       ],
     })
     renderWatchCard(product)
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(product.title)
-    expect(screen.getByRole('heading', { level: 2 }).textContent).not.toContain('AliasAzul')
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Seculus AliasAzul 40')
   })
 
   it('links to the listing path with v query when the product has axes', () => {
