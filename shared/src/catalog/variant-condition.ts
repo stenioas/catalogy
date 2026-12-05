@@ -1,7 +1,7 @@
 import type { Product, Variant } from '../schemas/product.ts'
 
 type VariantCondition = Variant & {
-  state?: 'new' | 'openbox' | 'used' | 'defective'
+  state?: 'new' | 'likenew' | 'openbox' | 'used' | 'defective'
   availabilityStatus?: 'available' | 'coming_soon' | 'on_order'
 }
 

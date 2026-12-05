@@ -206,7 +206,7 @@ O resultado é um card por variante encomendável em estoque, com o título da f
 | CARD-07 | P1: Capa de sob encomenda | Tasks | Pending |
 | CARD-08 | P1: Capa de sob encomenda | Tasks | Pending |
 | CARD-09 | P1: Estado Seminovo | Tasks | Done in T1 |
-| CARD-10 | P1: Estado Seminovo | Tasks | Pending |
+| CARD-10 | P1: Estado Seminovo | Tasks | Done in T2 |
 | CARD-11 | P1: Filtros da home | Tasks | Pending |
 | CARD-12 | P1: Filtros da home | Tasks | Pending |
 | CARD-13 | P1: Ordem dos cards | Tasks | Pending |

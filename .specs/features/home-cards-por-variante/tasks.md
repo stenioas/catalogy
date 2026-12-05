@@ -90,6 +90,8 @@ T7, depois T8, depois T9.
 
 ### T2: Incluir likenew no estado efetivo
 
+**Status**: done
+
 **What**: A união de `effectiveState` inclui `likenew`. Ausente continua `new`.
 **Where**: `shared/src/catalog/variant-condition.ts`
 **Depends on**: T1

@@ -3,7 +3,7 @@ import type { Product, Variant } from '../schemas/product.ts'
 import { effectiveAvailability, effectiveState, variantKey } from './variant-condition.ts'
 
 type ConditionVariant = Variant & {
-  state?: 'new' | 'openbox' | 'used' | 'defective'
+  state?: 'new' | 'likenew' | 'openbox' | 'used' | 'defective'
   availabilityStatus?: 'available' | 'coming_soon' | 'on_order'
 }
 
@@ -42,6 +42,10 @@ describe('variant condition helpers', () => {
   it('uses new when state is absent', () => {
     expect(effectiveState(variant())).toBe('new')
     expect(effectiveState(variant({ state: 'used' }))).toBe('used')
+  })
+
+  it('returns likenew when state is likenew', () => {
+    expect(effectiveState(variant({ state: 'likenew' }))).toBe('likenew')
   })
 
   it('uses on_order when availabilityStatus is absent', () => {
