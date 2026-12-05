@@ -189,6 +189,8 @@ T7, depois T8, depois T9.
 
 ### T5: Atualizar a vitrine no README
 
+**Status**: done
+
 **What**: O README descreve um card por variante em estoque, a capa e a pílula Seminovos.
 **Where**: `README.md`
 **Depends on**: T4

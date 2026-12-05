@@ -123,8 +123,11 @@ describe('README home filters (LBL-44, T12)', () => {
     expect(readme).toContain('**Feminino**')
     expect(readme).toContain('**Masculino**')
     expect(readme).toContain('**Novos**')
+    expect(readme).toContain('**Seminovos**')
     expect(readme).toContain('**Openbox**')
     expect(readme).toContain('**Usados**')
+    expect(readme.indexOf('**Novos**')).toBeLessThan(readme.indexOf('**Seminovos**'))
+    expect(readme.indexOf('**Seminovos**')).toBeLessThan(readme.indexOf('**Openbox**'))
   })
 
   it('documents the filter query tokens', () => {
@@ -137,8 +140,20 @@ describe('README home filters (LBL-44, T12)', () => {
     expect(readme).toContain('`female`')
     expect(readme).toContain('`male`')
     expect(readme).toContain('`new`')
+    expect(readme).toContain('`likenew`')
     expect(readme).toContain('`openbox`')
     expect(readme).toContain('`used`')
+  })
+})
+
+describe('README vitrine variant cards (CARD-17, T5)', () => {
+  it('descreve um card por variante em estoque, capa sem eixo e sem ?v=, e não o menor price', () => {
+    const readme = readFileSync(join(clientRoot, '..', 'README.md'), 'utf8')
+
+    expect(readme).not.toMatch(/menor `price`/i)
+    expect(readme).toMatch(/cada variante encomendável[\s\S]*vira um card/i)
+    expect(readme).toMatch(/card de capa[\s\S]*sem `\?v=`/i)
+    expect(readme).toMatch(/card de capa[\s\S]*sem eixo no título/i)
   })
 })
 
