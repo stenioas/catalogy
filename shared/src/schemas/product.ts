@@ -82,7 +82,7 @@ const VariantSchema = z
         valueId: z.string(),
       }),
     ),
-    state: z.enum(['new', 'openbox', 'used', 'defective']).optional(),
+    state: z.enum(['new', 'likenew', 'openbox', 'used', 'defective']).optional(),
     availabilityStatus: z.enum(['available', 'coming_soon', 'on_order']).optional(),
     price: positiveReais.optional(),
     listPrice: positiveReais.optional(),

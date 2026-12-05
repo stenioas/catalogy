@@ -302,7 +302,7 @@ describe('ProductSchema availability and state tokens (VAR-07, VAR-08, VAR-102)'
     },
   )
 
-  it.each(['new', 'openbox', 'used', 'defective'])('stores state %s', (state) => {
+  it.each(['new', 'likenew', 'openbox', 'used', 'defective'])('stores state %s', (state) => {
     const result = ProductSchema.safeParse(
       product({ listings: [listing({ variants: [variant({ state })] })] }),
     )
@@ -313,7 +313,7 @@ describe('ProductSchema availability and state tokens (VAR-07, VAR-08, VAR-102)'
     }
   })
 
-  it.each(['Novo', 'Openbox', 'Usado', 'Com defeito'])('rejects state %s', (state) => {
+  it.each(['Novo', 'Openbox', 'Usado', 'Com defeito', 'refurbished'])('rejects state %s', (state) => {
     expect(
       ProductSchema.safeParse(
         product({ listings: [listing({ variants: [variant({ state })] })] }),
