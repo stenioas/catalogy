@@ -39,7 +39,7 @@ Cada nome em `images` é só o arquivo, sem pasta. Extensões: jpg, jpeg, png, w
 | Campo | Quando usar | Efeito |
 | --- | --- | --- |
 | `axes` | sempre | Uma escolha para cada eixo declarado no produto |
-| `state` | opcional | `new`, `openbox`, `used` ou `defective`. Na leitura, ausente vale `new` |
+| `state` | opcional | `new`, `likenew`, `openbox`, `used` ou `defective`. O valor `likenew` usa o rótulo Seminovo na vitrine e na ficha. Na leitura, ausente vale `new` |
 | `availabilityStatus` | opcional | `available`, `coming_soon` ou `on_order`. Na leitura, ausente vale `on_order` |
 | `mainImage` | sempre | Um dos arquivos de `images` do mesmo anúncio |
 | `price` | exceto sob encomenda | Número positivo em reais, truncado em duas casas. Sob encomenda omite o campo |

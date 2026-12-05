@@ -160,6 +160,8 @@ T7, depois T8, depois T9.
 
 ### T4: Citar likenew no contrato
 
+**Status**: done
+
 **What**: O contrato do relógio lista `likenew` e o rótulo Seminovo.
 **Where**: `docs/contrato-relogio.md`
 **Depends on**: T3

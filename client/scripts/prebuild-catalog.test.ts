@@ -171,6 +171,15 @@ describe('contrato do relógio (FILT-05)', () => {
     expect(contrato).toContain('`availabilityStatus` `on_order`')
     expect(contrato).toContain('omite `price`')
   })
+
+  it('CARD-17: lista likenew na tabela de state com rótulo Seminovo', () => {
+    const contrato = readFileSync(contratoPath, 'utf8')
+
+    expect(contrato).toMatch(
+      /`state`[\s\S]*`new`[\s\S]*`likenew`[\s\S]*`openbox`[\s\S]*`used`[\s\S]*`defective`/,
+    )
+    expect(contrato).toMatch(/`likenew`[\s\S]*Seminovo|Seminovo[\s\S]*`likenew`/i)
+  })
 })
 
 describe('product-register skill (FILT-05)', () => {
