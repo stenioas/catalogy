@@ -1,10 +1,16 @@
 import type { CatalogCard, Product } from '@catalogo/shared'
-import { AVAILABILITY_LABEL, resolveVariant, shareMessage } from '@catalogo/shared'
+import { AVAILABILITY_LABEL, STATE_LABEL, resolveVariant, shareMessage } from '@catalogo/shared'
+import { PackageOpen, Recycle, type LucideIcon } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
 import { Card } from '@/components/ui/card'
 
-import { availabilityToneClassName, CampaignBadge, OfferRow } from './product-badges'
+import {
+  attentionPillClassName,
+  availabilityToneClassName,
+  CampaignBadge,
+  OfferRow,
+} from './product-badges'
 import { OnOrderPriceNote, PriceBlock } from './price-block'
 import { WantIconLink } from './want-link'
 
@@ -26,6 +32,27 @@ export function productThumbSrc(slug: string, fileName: string): string {
 
 export function catalogThumbSrc(src: string): string {
   return src.replace(/\/img\/([^/]+)$/, '/img/thumbs/$1')
+}
+
+const homeStateBadgeStates = new Set<CatalogCard['state']>(['likenew', 'openbox', 'used'])
+
+const homeStateIcons: Partial<Record<CatalogCard['state'], LucideIcon>> = {
+  likenew: PackageOpen,
+  openbox: PackageOpen,
+  used: Recycle,
+}
+
+function HomeStateBadge({ state }: { state: CatalogCard['state'] }) {
+  const Icon = homeStateIcons[state]
+  return (
+    <span
+      data-testid="state-badge"
+      className={`inline-flex items-center gap-1 rounded-[4px] px-1.5 py-0.5 text-xs font-medium leading-none ${attentionPillClassName}`}
+    >
+      {Icon ? <Icon aria-hidden="true" className="size-3 shrink-0" /> : null}
+      {STATE_LABEL[state]}
+    </span>
+  )
 }
 
 function listingVariantForCard(product: Product, card: CatalogCard) {
@@ -54,6 +81,7 @@ export function WatchCard({ product, card, imageLoading = 'eager' }: WatchCardPr
   const shareText = shareMessage(product, listing, variant, window.location.origin)
   const isOnOrder = card.availabilityStatus === 'on_order'
 
+  const showStateBadge = !card.cover && homeStateBadgeStates.has(card.state)
   const showAvailability = card.availabilityStatus !== 'available'
 
   return (
@@ -87,13 +115,18 @@ export function WatchCard({ product, card, imageLoading = 'eager' }: WatchCardPr
           className="flex w-full flex-col items-start gap-1 px-2 pt-2 pb-2 text-left"
         >
           {!isOnOrder && card.offers.length > 0 ? <OfferRow offers={card.offers} /> : null}
-          {showAvailability ? (
-            <span
-              data-testid="availability-badge"
-              className={`rounded-[4px] px-1.5 py-0.5 text-xs font-medium leading-none ${availabilityToneClassName[card.availabilityStatus]}`}
-            >
-              {AVAILABILITY_LABEL[card.availabilityStatus]}
-            </span>
+          {showStateBadge || showAvailability ? (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {showStateBadge ? <HomeStateBadge state={card.state} /> : null}
+              {showAvailability ? (
+                <span
+                  data-testid="availability-badge"
+                  className={`rounded-[4px] px-1.5 py-0.5 text-xs font-medium leading-none ${availabilityToneClassName[card.availabilityStatus]}`}
+                >
+                  {AVAILABILITY_LABEL[card.availabilityStatus]}
+                </span>
+              ) : null}
+            </div>
           ) : null}
           <Link
             to={card.path}
@@ -101,7 +134,7 @@ export function WatchCard({ product, card, imageLoading = 'eager' }: WatchCardPr
             data-testid="watch-card-link"
             className="flex w-full min-w-0 flex-col items-start gap-1"
           >
-            <h2 className="m-0 line-clamp-1 w-full min-w-0 truncate overflow-hidden text-ellipsis whitespace-nowrap text-[13px] leading-snug font-medium text-foreground">
+            <h2 className="m-0 line-clamp-2 w-full min-w-0 text-[13px] leading-snug font-medium text-foreground">
               {card.title}
             </h2>
             {isOnOrder ? (

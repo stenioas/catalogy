@@ -170,29 +170,26 @@ describe('WatchCard (SV-13, SV-14)', () => {
     expect(homeCards([product], 'available', [])).toEqual([])
   })
 
-  it.each(['new', 'openbox', 'used'] as const)(
-    'keeps %s off the home card photo',
-    (state) => {
-      const product = baseProduct({
-        listings: [
-          baseListing({
-            state,
-          }),
-        ],
-      })
-      renderWatchCard(product)
-      const heading = screen.getByRole('heading', { name: 'Seculus' })
-      const image = screen.getByTestId('watch-card-image')
+  it('keeps available new without state or Disponível badges on the card body', () => {
+    const product = baseProduct({
+      listings: [baseListing({ state: 'new' })],
+    })
+    renderWatchCard(product)
+    const heading = screen.getByRole('heading', { name: 'Seculus' })
+    const image = screen.getByTestId('watch-card-image')
 
-      expect(within(image).queryByTestId('card-image-state-badge')).toBeNull()
-      expect(screen.queryByTestId('product-condition')).toBeNull()
-      expect(screen.queryByTestId('availability-badge')).toBeNull()
-      expect(screen.queryByTestId('state-label')).toBeNull()
-      expect(screen.queryByTestId('state-badge')).toBeNull()
-      expect(screen.getByTestId('watch-card-body').textContent).not.toMatch(/Novo|Usado|Openbox|Com defeito|Disponível/)
-      expect(heading.compareDocumentPosition(screen.getByTestId('price-block')) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0)
-    },
-  )
+    expect(within(image).queryByTestId('card-image-state-badge')).toBeNull()
+    expect(screen.queryByTestId('product-condition')).toBeNull()
+    expect(screen.queryByTestId('availability-badge')).toBeNull()
+    expect(screen.queryByTestId('state-label')).toBeNull()
+    expect(screen.queryByTestId('state-badge')).toBeNull()
+    expect(screen.getByTestId('watch-card-body').textContent).not.toMatch(
+      /Novo|Usado|Openbox|Seminovo|Com defeito|Disponível/,
+    )
+    expect(
+      heading.compareDocumentPosition(screen.getByTestId('price-block')) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).not.toBe(0)
+  })
 
   it.each([
     ['available', 'Disponível'],
@@ -265,6 +262,130 @@ describe('WatchCard (SV-13, SV-14)', () => {
     expect(wantLink.getAttribute('href')).toBe(`https://wa.me/?text=${encodeURIComponent(expectedMessage)}`)
     expect(screen.getByTestId('watch-card-link').contains(wantLink)).toBe(false)
     expect(screen.queryByTestId('watch-card-actions')).toBeNull()
+  })
+})
+
+function variantCardProduct(
+  variantState: 'likenew' | 'openbox' | 'used',
+  availabilityStatus: 'available' | 'coming_soon' = 'available',
+) {
+  return baseProduct({
+    listings: [
+      baseListing({
+        variants: [
+          {
+            axes: [] as { axisId: string; valueId: string }[],
+            price: 369.9,
+            listPrice: 450,
+            mainImage: 'foto-principal.webp',
+            state: variantState,
+            availabilityStatus,
+          },
+        ],
+      }),
+    ],
+  })
+}
+
+function renderVariantConditionCard(
+  variantState: 'likenew' | 'openbox' | 'used',
+  availabilityStatus: 'available' | 'coming_soon' = 'available',
+) {
+  const section = availabilityStatus === 'coming_soon' ? 'coming-soon' : 'available'
+  renderWatchCard(variantCardProduct(variantState, availabilityStatus), section)
+}
+
+describe('WatchCard condition badges (CARD-15)', () => {
+  afterEach(() => {
+    cleanup()
+  })
+
+  it.each([
+    ['likenew', 'Seminovo', 'lucide-package-open'],
+    ['openbox', 'Openbox', 'lucide-package-open'],
+    ['used', 'Usado', 'lucide-recycle'],
+  ] as const)(
+    'shows %s state badge above the title with orange text-xs and 4px radius',
+    (variantState, label, iconClass) => {
+      renderVariantConditionCard(variantState)
+      const heading = screen.getByRole('heading', { name: 'Seculus' })
+      const badge = screen.getByTestId('state-badge')
+      const image = screen.getByTestId('watch-card-image')
+
+      expect(badge.textContent).toBe(label)
+      expect(badge.className).toMatch(/\bbg-orange-600\b/)
+      expect(badge.className).toMatch(/\btext-white\b/)
+      expect(badge.className).toMatch(/\btext-xs\b/)
+      expect(badge.className).toMatch(/rounded-\[4px\]/)
+      expect(badge.querySelector('svg')?.classList.contains(iconClass)).toBe(true)
+      expect(image.contains(badge)).toBe(false)
+      expect(badge.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0)
+      expect(screen.queryByTestId('availability-badge')).toBeNull()
+    },
+  )
+
+  it('places Chega em breve beside the state badge with state first', () => {
+    renderVariantConditionCard('likenew', 'coming_soon')
+    const stateBadge = screen.getByTestId('state-badge')
+    const availabilityBadge = screen.getByTestId('availability-badge')
+    const heading = screen.getByRole('heading', { name: 'Seculus' })
+
+    expect(availabilityBadge.textContent).toBe('Chega em breve')
+    expect(
+      stateBadge.compareDocumentPosition(availabilityBadge) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).not.toBe(0)
+    expect(
+      availabilityBadge.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).not.toBe(0)
+    expect(stateBadge.parentElement).toBe(availabilityBadge.parentElement)
+  })
+
+  it('omits the state badge on cover cards', () => {
+    const product = baseProduct({
+      listings: [
+        baseListing({
+          variants: [
+            {
+              axes: [],
+              price: 100,
+              mainImage: 'foto-principal.webp',
+              state: 'openbox',
+              availabilityStatus: 'on_order',
+            },
+          ],
+        }),
+      ],
+    })
+    const card = cardFor(product, 'on-order')
+    expect(card.cover).toBe(true)
+    render(
+      <MemoryRouter>
+        <WatchCard product={product} card={card} />
+      </MemoryRouter>,
+    )
+    expect(screen.queryByTestId('state-badge')).toBeNull()
+  })
+
+  it('keeps offer rows above state badges', () => {
+    const product = baseProduct({
+      listings: [
+        baseListing(
+          {},
+          {
+            state: 'openbox',
+            price: 80,
+            listPrice: 100,
+          },
+        ),
+      ],
+    })
+    renderWatchCard(product, 'available', initialLabels)
+    const offerRow = screen.getByTestId('offer-row')
+    const stateBadge = screen.getByTestId('state-badge')
+    expect(
+      offerRow.compareDocumentPosition(stateBadge) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).not.toBe(0)
+    expect(offerRow.textContent).toContain('acima 20%')
   })
 })
 
@@ -522,18 +643,16 @@ describe('WatchCard compact catalog row (CATREF-01–CATREF-12, CATREF-62, CATRE
     expect(image.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0)
   })
 
-  it('keeps a long title on one line with ellipsis and its full text available', () => {
+  it('clamps a long title to two lines with the full text in the heading', () => {
     const title = 'Relógio masculino automático de aço com mostrador azul e calendário'
     const product = baseProduct({ title })
     renderWatchCard(product)
     const heading = screen.getByRole('heading', { name: title })
 
     expect(heading.textContent).toBe(title)
-    expect(heading.className).toMatch(/\bline-clamp-1\b/)
-    expect(heading.className).toMatch(/\btruncate\b/)
-    expect(heading.className).toMatch(/\boverflow-hidden\b/)
-    expect(heading.className).toMatch(/\btext-ellipsis\b/)
-    expect(heading.className).toMatch(/\bwhitespace-nowrap\b/)
+    expect(heading.className).toMatch(/\bline-clamp-2\b/)
+    expect(heading.className).not.toMatch(/\bline-clamp-1\b/)
+    expect(heading.className).not.toMatch(/\bwhitespace-nowrap\b/)
     expect(heading.className).toMatch(/\btext-\[13px\]/)
     expect(heading.className).toMatch(/\bfont-medium\b/)
     expect(heading.className).not.toMatch(/\bmd:text-\[15px\]/)

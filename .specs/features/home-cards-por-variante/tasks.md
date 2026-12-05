@@ -281,6 +281,8 @@ T7, depois T8, depois T9.
 
 ### T8: Selo de estado no card
 
+**Status**: done
+
 **What**: O card mostra selo de Seminovo, Openbox e Usado acima do título, e o título usa duas linhas.
 **Where**: `client/src/components/catalog/watch-card.tsx`
 **Depends on**: T7, T2
