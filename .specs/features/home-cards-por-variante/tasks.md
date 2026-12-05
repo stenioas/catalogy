@@ -219,6 +219,8 @@ T7, depois T8, depois T9.
 
 ### T6: Listar likenew na skill de cadastro
 
+**Status**: done
+
 **What**: A skill continua omitindo `state` e passa a listar `likenew` como valor aceito se o operador gravar o campo.
 **Where**: `.agents/skills/product-register/SKILL.md`
 **Depends on**: T5

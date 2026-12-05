@@ -213,3 +213,29 @@ describe('product-register skill (FILT-05)', () => {
     )
   })
 })
+
+describe('product-register skill likenew (CARD-17, T6)', () => {
+  const skillPath = join(clientRoot, '..', '.agents/skills/product-register/SKILL.md')
+  const parserPath = join(
+    clientRoot,
+    '..',
+    '.agents/skills/product-register/scripts/scrape_product.py',
+  )
+
+  it('lista estados aceitos na ordem do contrato e omite state na gravação', () => {
+    const skill = readFileSync(skillPath, 'utf8')
+
+    expect(skill).toMatch(/omita `price`[\s\S]*`state`/i)
+    expect(skill).toContain('O estado na leitura vale `new` quando o campo falta')
+    expect(skill).toMatch(
+      /`new`[\s\S]*`likenew`[\s\S]*`openbox`[\s\S]*`used`[\s\S]*`defective`/,
+    )
+  })
+
+  it('CARD-17: o parser de cadastro não escolhe state', () => {
+    const parser = readFileSync(parserPath, 'utf8')
+
+    expect(parser).not.toMatch(/['"]state['"]\s*:/)
+    expect(parser).not.toMatch(/\bstate\s*=/)
+  })
+})
