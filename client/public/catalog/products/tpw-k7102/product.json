@@ -1,0 +1,135 @@
+{
+  "slug": "tpw-k7102",
+  "title": "TPW Field v2",
+  "description": "Relógio de campo com movimento de quartzo, caixa redonda de 42 mm em liga metálica e vidro Hardlex. O mostrador tem algarismos arábicos e escala de 24 horas. Os ponteiros são luminosos, e a pulseira de nylon é passante e ajustável, com fecho de fivela.",
+  "axes": [
+    {
+      "id": "color",
+      "label": "Cor",
+      "values": [
+        {
+          "id": "full-luminous",
+          "value": "Full Luminous"
+        },
+        {
+          "id": "black",
+          "value": "Black"
+        }
+      ],
+      "presentation": "image"
+    }
+  ],
+  "specifications": [
+    {
+      "label": "Marca",
+      "value": "TPW"
+    },
+    {
+      "label": "Modelo",
+      "value": "K7102"
+    },
+    {
+      "label": "Tipo do relógio",
+      "value": "Analógico de campo"
+    },
+    {
+      "label": "Funções",
+      "value": "Escala de 24 horas e ponteiros luminosos"
+    },
+    {
+      "label": "Tipo de movimento",
+      "value": "Quartzo"
+    },
+    {
+      "label": "Material da caixa",
+      "value": "Liga metálica"
+    },
+    {
+      "label": "Material da pulseira",
+      "value": "Nylon"
+    },
+    {
+      "label": "Material do vidro",
+      "value": "Hardlex"
+    },
+    {
+      "label": "Resistência à água",
+      "value": "30m (3 ATM)"
+    },
+    {
+      "label": "Largura da pulseira",
+      "value": "22 mm"
+    },
+    {
+      "label": "Garantia",
+      "value": "90 dias"
+    }
+  ],
+  "listings": [
+    {
+      "id": "main-listing",
+      "images": [
+        "tpw-k7102-1.webp",
+        "tpw-k7102-2.webp",
+        "tpw-k7102-3.webp",
+        "tpw-k7102-4.webp",
+        "tpw-k7102-5.webp",
+        "tpw-k7102-6.webp",
+        "tpw-k7102-7.webp",
+        "tpw-k7102-8.webp",
+        "tpw-k7102-9.webp",
+        "tpw-k7102-10.webp",
+        "tpw-k7102-11.webp",
+        "tpw-k7102-12.webp",
+        "tpw-k7102-13.webp",
+        "tpw-k7102-14.webp",
+        "tpw-k7102-15.webp",
+        "tpw-k7102-16.webp",
+        "tpw-k7102-17.webp",
+        "tpw-k7102-18.webp",
+        "tpw-k7102-19.webp",
+        "tpw-k7102-20.webp",
+        "tpw-k7102-21.webp",
+        "tpw-k7102-22.webp",
+        "tpw-k7102-23.webp",
+        "tpw-k7102-24.webp",
+        "tpw-k7102-25.webp",
+        "tpw-k7102-26.webp",
+        "tpw-k7102-27.webp",
+        "tpw-k7102-28.webp",
+        "tpw-k7102-29.webp",
+        "tpw-k7102-30.webp",
+        "tpw-k7102-31.webp",
+        "tpw-k7102-32.webp",
+        "tpw-k7102-33.webp",
+        "tpw-k7102-34.webp"
+      ],
+      "variants": [
+        {
+          "axes": [
+            {
+              "axisId": "color",
+              "valueId": "full-luminous"
+            }
+          ],
+          "availabilityStatus": "coming_soon",
+          "price": 84.9,
+          "listPrice": 109.9,
+          "mainImage": "tpw-k7102-7.webp"
+        },
+        {
+          "axes": [
+            {
+              "axisId": "color",
+              "valueId": "black"
+            }
+          ],
+          "availabilityStatus": "coming_soon",
+          "price": 84.9,
+          "listPrice": 109.9,
+          "mainImage": "tpw-k7102-8.webp"
+        }
+      ]
+    }
+  ]
+}

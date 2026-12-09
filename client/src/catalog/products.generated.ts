@@ -8922,6 +8922,342 @@ export const products: Product[] = [
     ]
   },
   {
+    "slug": "tpw-k7102",
+    "title": "TPW Field v2",
+    "description": "Relógio de campo com movimento de quartzo, caixa redonda de 42 mm em liga metálica e vidro Hardlex. O mostrador tem algarismos arábicos e escala de 24 horas. Os ponteiros são luminosos, e a pulseira de nylon é passante e ajustável, com fecho de fivela.",
+    "axes": [
+      {
+        "id": "color",
+        "label": "Cor",
+        "values": [
+          {
+            "id": "full-luminous",
+            "value": "Full Luminous"
+          },
+          {
+            "id": "black",
+            "value": "Black"
+          }
+        ],
+        "presentation": "image"
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Marca",
+        "value": "TPW"
+      },
+      {
+        "label": "Modelo",
+        "value": "K7102"
+      },
+      {
+        "label": "Tipo do relógio",
+        "value": "Analógico de campo"
+      },
+      {
+        "label": "Funções",
+        "value": "Escala de 24 horas e ponteiros luminosos"
+      },
+      {
+        "label": "Tipo de movimento",
+        "value": "Quartzo"
+      },
+      {
+        "label": "Material da caixa",
+        "value": "Liga metálica"
+      },
+      {
+        "label": "Material da pulseira",
+        "value": "Nylon"
+      },
+      {
+        "label": "Material do vidro",
+        "value": "Hardlex"
+      },
+      {
+        "label": "Resistência à água",
+        "value": "30m (3 ATM)"
+      },
+      {
+        "label": "Largura da pulseira",
+        "value": "22 mm"
+      },
+      {
+        "label": "Garantia",
+        "value": "90 dias"
+      }
+    ],
+    "listings": [
+      {
+        "id": "main-listing",
+        "images": [
+          "tpw-k7102-1.webp",
+          "tpw-k7102-2.webp",
+          "tpw-k7102-3.webp",
+          "tpw-k7102-4.webp",
+          "tpw-k7102-5.webp",
+          "tpw-k7102-6.webp",
+          "tpw-k7102-7.webp",
+          "tpw-k7102-8.webp",
+          "tpw-k7102-9.webp",
+          "tpw-k7102-10.webp",
+          "tpw-k7102-11.webp",
+          "tpw-k7102-12.webp",
+          "tpw-k7102-13.webp",
+          "tpw-k7102-14.webp",
+          "tpw-k7102-15.webp",
+          "tpw-k7102-16.webp",
+          "tpw-k7102-17.webp",
+          "tpw-k7102-18.webp",
+          "tpw-k7102-19.webp",
+          "tpw-k7102-20.webp",
+          "tpw-k7102-21.webp",
+          "tpw-k7102-22.webp",
+          "tpw-k7102-23.webp",
+          "tpw-k7102-24.webp",
+          "tpw-k7102-25.webp",
+          "tpw-k7102-26.webp",
+          "tpw-k7102-27.webp",
+          "tpw-k7102-28.webp",
+          "tpw-k7102-29.webp",
+          "tpw-k7102-30.webp",
+          "tpw-k7102-31.webp",
+          "tpw-k7102-32.webp",
+          "tpw-k7102-33.webp",
+          "tpw-k7102-34.webp"
+        ],
+        "variants": [
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "full-luminous"
+              }
+            ],
+            "availabilityStatus": "coming_soon",
+            "price": 84.9,
+            "listPrice": 109.9,
+            "mainImage": "tpw-k7102-7.webp"
+          },
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "black"
+              }
+            ],
+            "availabilityStatus": "coming_soon",
+            "price": 84.9,
+            "listPrice": 109.9,
+            "mainImage": "tpw-k7102-8.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tpw-k7111-2",
+    "title": "TPW Field Feminino",
+    "description": "Relógio de campo feminino de quartzo com caixa redonda de 34 mm, mostrador com algarismos arábicos e escala de 24 horas. Tem indicação de dia da semana e data, ponteiros luminosos, vidro Hardlex e pulseira ajustável de nylon com fecho de fivela.",
+    "audience": "female",
+    "axes": [
+      {
+        "id": "color",
+        "label": "Cor",
+        "values": [
+          {
+            "id": "black-black",
+            "value": "Black Black"
+          },
+          {
+            "id": "full-luminous-green",
+            "value": "Full Luminous Green"
+          },
+          {
+            "id": "white-green",
+            "value": "White Green"
+          },
+          {
+            "id": "blue",
+            "value": "Blue"
+          },
+          {
+            "id": "black-green",
+            "value": "Black Green"
+          },
+          {
+            "id": "full-luminous-balck",
+            "value": "Full Luminous Balck"
+          }
+        ],
+        "presentation": "image"
+      }
+    ],
+    "specifications": [
+      {
+        "label": "Marca",
+        "value": "TPW"
+      },
+      {
+        "label": "Modelo",
+        "value": "K7111-2"
+      },
+      {
+        "label": "Tipo do relógio",
+        "value": "Analógico de campo"
+      },
+      {
+        "label": "Funções",
+        "value": "Escala de 24 horas, dia da semana, data e ponteiros luminosos"
+      },
+      {
+        "label": "Tipo de movimento",
+        "value": "Quartzo"
+      },
+      {
+        "label": "Material da caixa",
+        "value": "Liga metálica"
+      },
+      {
+        "label": "Material da pulseira",
+        "value": "Nylon"
+      },
+      {
+        "label": "Material do vidro",
+        "value": "Hardlex"
+      },
+      {
+        "label": "Resistência à água",
+        "value": "30m (3 ATM)"
+      },
+      {
+        "label": "Largura da pulseira",
+        "value": "18 mm"
+      },
+      {
+        "label": "Diâmetro do mostrador",
+        "value": "34 mm"
+      },
+      {
+        "label": "Espessura da caixa",
+        "value": "9 mm"
+      },
+      {
+        "label": "Garantia",
+        "value": "90 dias"
+      }
+    ],
+    "listings": [
+      {
+        "id": "main-listing",
+        "images": [
+          "tpw-k7111-2-1.webp",
+          "tpw-k7111-2-2.webp",
+          "tpw-k7111-2-3.webp",
+          "tpw-k7111-2-4.webp",
+          "tpw-k7111-2-5.webp",
+          "tpw-k7111-2-6.webp",
+          "tpw-k7111-2-7.webp",
+          "tpw-k7111-2-8.webp",
+          "tpw-k7111-2-9.webp",
+          "tpw-k7111-2-10.webp",
+          "tpw-k7111-2-11.webp",
+          "tpw-k7111-2-12.webp",
+          "tpw-k7111-2-13.webp",
+          "tpw-k7111-2-14.webp",
+          "tpw-k7111-2-15.webp",
+          "tpw-k7111-2-16.webp",
+          "tpw-k7111-2-17.webp",
+          "tpw-k7111-2-18.webp",
+          "tpw-k7111-2-19.webp",
+          "tpw-k7111-2-20.webp",
+          "tpw-k7111-2-21.webp",
+          "tpw-k7111-2-22.webp",
+          "tpw-k7111-2-23.webp",
+          "tpw-k7111-2-24.webp",
+          "tpw-k7111-2-25.webp",
+          "tpw-k7111-2-26.webp",
+          "tpw-k7111-2-27.webp",
+          "tpw-k7111-2-28.webp",
+          "tpw-k7111-2-29.webp",
+          "tpw-k7111-2-30.webp",
+          "tpw-k7111-2-31.webp",
+          "tpw-k7111-2-32.webp",
+          "tpw-k7111-2-33.webp",
+          "tpw-k7111-2-34.webp",
+          "tpw-k7111-2-35.webp",
+          "tpw-k7111-2-36.webp",
+          "tpw-k7111-2-37.webp"
+        ],
+        "variants": [
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "black-black"
+              }
+            ],
+            "availabilityStatus": "on_order",
+            "mainImage": "tpw-k7111-2-7.webp"
+          },
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "full-luminous-green"
+              }
+            ],
+            "availabilityStatus": "on_order",
+            "mainImage": "tpw-k7111-2-8.webp"
+          },
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "white-green"
+              }
+            ],
+            "availabilityStatus": "coming_soon",
+            "price": 79.9,
+            "listPrice": 99.9,
+            "mainImage": "tpw-k7111-2-1.webp"
+          },
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "blue"
+              }
+            ],
+            "availabilityStatus": "on_order",
+            "mainImage": "tpw-k7111-2-9.webp"
+          },
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "black-green"
+              }
+            ],
+            "availabilityStatus": "on_order",
+            "mainImage": "tpw-k7111-2-10.webp"
+          },
+          {
+            "axes": [
+              {
+                "axisId": "color",
+                "valueId": "full-luminous-balck"
+              }
+            ],
+            "availabilityStatus": "on_order",
+            "mainImage": "tpw-k7111-2-11.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "x-gear-2232g",
     "title": "X-GEAR GMB2100 Full Metal",
     "description": "Uma homenagem ao G-Shock GM-B2100 Full Metal. É um relógio unissex com visor analógico-digital e iluminação LED. Possui cronômetro, alarme, calendário completo e exibição da semana. Caixa e pulseira em aço inoxidável, vidro mineral endurecido, diâmetro do mostrador de 48 mm e espessura da caixa de 15 mm. Resistência à água de 30m (3 ATM), pulseira de 22 cm com fecho oculto de botão de pressão.",
