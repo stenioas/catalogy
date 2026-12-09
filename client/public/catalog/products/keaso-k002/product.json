@@ -135,9 +135,7 @@
             }
           ],
           "state": "likenew",
-          "availabilityStatus": "available",
-          "price": 649.9,
-          "listPrice": 924.9,
+          "availabilityStatus": "on_order",
           "mainImage": "keaso-k002-7.webp"
         },
         {

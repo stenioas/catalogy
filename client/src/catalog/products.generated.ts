@@ -134,9 +134,7 @@ export const products: Product[] = [
               }
             ],
             "state": "likenew",
-            "availabilityStatus": "available",
-            "price": 549.9,
-            "listPrice": 724.9,
+            "availabilityStatus": "on_order",
             "mainImage": "addiesdive-ad2035-1.webp",
             "observations": "Em perfeito estado. Sem marcas de uso."
           }
@@ -1317,8 +1315,8 @@ export const products: Product[] = [
             ],
             "state": "openbox",
             "availabilityStatus": "available",
-            "price": 349.9,
-            "listPrice": 489.9,
+            "price": 299.9,
+            "listPrice": 449.9,
             "mainImage": "aimimo-design-tsuyosa-1.webp"
           },
           {
@@ -3618,9 +3616,7 @@ export const products: Product[] = [
               }
             ],
             "state": "likenew",
-            "availabilityStatus": "available",
-            "price": 649.9,
-            "listPrice": 924.9,
+            "availabilityStatus": "on_order",
             "mainImage": "keaso-k002-7.webp"
           },
           {
@@ -4511,9 +4507,7 @@ export const products: Product[] = [
                 "valueId": "gray-366"
               }
             ],
-            "price": 999.9,
-            "listPrice": 1114.9,
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "on_order",
             "mainImage": "pagani-design-pd-1644-24.webp"
           },
           {
@@ -5081,9 +5075,7 @@ export const products: Product[] = [
               }
             ],
             "state": "openbox",
-            "availabilityStatus": "available",
-            "price": 1199.9,
-            "listPrice": 1459.9,
+            "availabilityStatus": "on_order",
             "mainImage": "pagani-design-pd-1701-6.webp"
           },
           {
@@ -6066,7 +6058,7 @@ export const products: Product[] = [
             ],
             "state": "new",
             "availabilityStatus": "available",
-            "price": 199.9,
+            "price": 179.9,
             "listPrice": 249.9,
             "mainImage": "poedagar-834-9.webp"
           },
@@ -8447,6 +8439,7 @@ export const products: Product[] = [
     "listings": [
       {
         "id": "main-listing",
+        "enabled": false,
         "images": [
           "tomi-t301-2.webp",
           "tomi-t301-1.webp",
@@ -9447,17 +9440,6 @@ export const labels: Label[] = [
     "shortText": "Black Friday",
     "icon": "TicketPercent",
     "background": "#000000",
-    "color": "#FFFFFF",
-    "filterable": true
-  },
-  {
-    "id": "christmas-sale",
-    "enabled": false,
-    "type": "campaign",
-    "text": "Aproveite o Natal Achavio até 25/12 às 23:59",
-    "shortText": "Natal Achavio",
-    "icon": "CandyCane",
-    "background": "#C1121F",
     "color": "#FFFFFF",
     "filterable": true
   },

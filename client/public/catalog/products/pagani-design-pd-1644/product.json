@@ -366,9 +366,7 @@
               "valueId": "gray-366"
             }
           ],
-          "price": 999.9,
-          "listPrice": 1114.9,
-          "availabilityStatus": "coming_soon",
+          "availabilityStatus": "on_order",
           "mainImage": "pagani-design-pd-1644-24.webp"
         },
         {
