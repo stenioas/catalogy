@@ -4114,9 +4114,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 119.9,
-            "listPrice": 149.9,
+            "availabilityStatus": "on_order",
             "mainImage": "opk-6003-12.webp"
           },
           {
@@ -9113,6 +9111,17 @@ export const labels: Label[] = [
     "shortText": "Black Friday",
     "icon": "TicketPercent",
     "background": "#000000",
+    "color": "#FFFFFF",
+    "filterable": true
+  },
+  {
+    "id": "christmas-sale",
+    "enabled": false,
+    "type": "campaign",
+    "text": "Aproveite o Natal Achavio até 25/12 às 23:59",
+    "shortText": "Natal Achavio",
+    "icon": "CandyCane",
+    "background": "#C1121F",
     "color": "#FFFFFF",
     "filterable": true
   },
