@@ -5348,9 +5348,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 24.9,
-            "listPrice": 39.9,
+            "availabilityStatus": "on_order",
             "mainImage": "pochete-nylon-ajustavel-9.webp"
           }
         ]
@@ -7001,7 +6999,7 @@ export const products: Product[] = [
             ],
             "state": "used",
             "availabilityStatus": "available",
-            "price": 449.9,
+            "price": 399.9,
             "listPrice": 709.9,
             "mainImage": "rollstimi-rt-128-8.webp"
           }
@@ -8283,9 +8281,7 @@ export const products: Product[] = [
               }
             ],
             "state": "openbox",
-            "availabilityStatus": "available",
-            "price": 519.9,
-            "listPrice": 659.9,
+            "availabilityStatus": "on_order",
             "mainImage": "steelflier-sf741-2.webp",
             "observations": "Foi aberto para inspeção e teste. Não foi utilizado."
           },

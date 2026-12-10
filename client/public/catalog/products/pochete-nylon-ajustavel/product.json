@@ -88,9 +88,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "available",
-          "price": 24.9,
-          "listPrice": 39.9,
+          "availabilityStatus": "on_order",
           "mainImage": "pochete-nylon-ajustavel-9.webp"
         }
       ]

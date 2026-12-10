@@ -163,9 +163,7 @@
             }
           ],
           "state": "openbox",
-          "availabilityStatus": "available",
-          "price": 519.9,
-          "listPrice": 659.9,
+          "availabilityStatus": "on_order",
           "mainImage": "steelflier-sf741-2.webp",
           "observations": "Foi aberto para inspeção e teste. Não foi utilizado."
         },
