@@ -133,7 +133,7 @@ export const products: Product[] = [
                 "valueId": "steel"
               }
             ],
-            "state": "likenew",
+            "state": "new",
             "availabilityStatus": "on_order",
             "mainImage": "addiesdive-ad2035-1.webp",
             "observations": "Em perfeito estado. Sem marcas de uso."
@@ -3615,7 +3615,7 @@ export const products: Product[] = [
                 "valueId": "green"
               }
             ],
-            "state": "likenew",
+            "state": "new",
             "availabilityStatus": "on_order",
             "mainImage": "keaso-k002-7.webp"
           },
@@ -5074,7 +5074,7 @@ export const products: Product[] = [
                 "valueId": "gold-green"
               }
             ],
-            "state": "openbox",
+            "state": "new",
             "availabilityStatus": "on_order",
             "mainImage": "pagani-design-pd-1701-6.webp"
           },
@@ -8280,7 +8280,7 @@ export const products: Product[] = [
                 "valueId": "sf741-zp"
               }
             ],
-            "state": "openbox",
+            "state": "new",
             "availabilityStatus": "on_order",
             "mainImage": "steelflier-sf741-2.webp",
             "observations": "Foi aberto para inspeção e teste. Não foi utilizado."
