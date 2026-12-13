@@ -120,9 +120,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "available",
-          "price": 459.9,
-          "listPrice": 629.9,
+          "availabilityStatus": "on_order",
           "mainImage": "addiesdive-my-h3-c-7.webp"
         },
         {
