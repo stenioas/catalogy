@@ -112,7 +112,7 @@
               "valueId": "full-luminous"
             }
           ],
-          "availabilityStatus": "coming_soon",
+          "availabilityStatus": "available",
           "price": 84.9,
           "listPrice": 109.9,
           "mainImage": "tpw-k7102-7.webp"
@@ -124,7 +124,7 @@
               "valueId": "black"
             }
           ],
-          "availabilityStatus": "coming_soon",
+          "availabilityStatus": "available",
           "price": 84.9,
           "listPrice": 109.9,
           "mainImage": "tpw-k7102-8.webp"

@@ -628,9 +628,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 459.9,
-            "listPrice": 629.9,
+            "availabilityStatus": "on_order",
             "mainImage": "addiesdive-my-h3-c-7.webp"
           },
           {
@@ -779,10 +777,10 @@ export const products: Product[] = [
                 "valueId": "black-bezel-white"
               }
             ],
-            "state": "new",
+            "state": "likenew",
             "availabilityStatus": "available",
-            "price": 349.9,
-            "listPrice": 449.9,
+            "price": 299.9,
+            "listPrice": 399.9,
             "mainImage": "aimimo-design-daytona-8.webp"
           },
           {
@@ -1316,7 +1314,7 @@ export const products: Product[] = [
             "state": "openbox",
             "availabilityStatus": "available",
             "price": 299.9,
-            "listPrice": 449.9,
+            "listPrice": 399.9,
             "mainImage": "aimimo-design-tsuyosa-1.webp"
           },
           {
@@ -2040,9 +2038,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 239.9,
-            "listPrice": 299.9,
+            "availabilityStatus": "on_order",
             "mainImage": "curren-8361-3.webp"
           },
           {
@@ -7494,9 +7490,7 @@ export const products: Product[] = [
               }
             ],
             "state": "new",
-            "availabilityStatus": "available",
-            "price": 94.9,
-            "listPrice": 114.9,
+            "availabilityStatus": "on_order",
             "mainImage": "skmei-1628-8.webp"
           },
           {
@@ -8932,7 +8926,7 @@ export const products: Product[] = [
                 "valueId": "full-luminous"
               }
             ],
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 84.9,
             "listPrice": 109.9,
             "mainImage": "tpw-k7102-7.webp"
@@ -8944,7 +8938,7 @@ export const products: Product[] = [
                 "valueId": "black"
               }
             ],
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 84.9,
             "listPrice": 109.9,
             "mainImage": "tpw-k7102-8.webp"
@@ -9115,7 +9109,7 @@ export const products: Product[] = [
                 "valueId": "white-green"
               }
             ],
-            "availabilityStatus": "coming_soon",
+            "availabilityStatus": "available",
             "price": 79.9,
             "listPrice": 99.9,
             "mainImage": "tpw-k7111-2-1.webp"

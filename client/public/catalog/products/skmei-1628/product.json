@@ -158,9 +158,7 @@
             }
           ],
           "state": "new",
-          "availabilityStatus": "available",
-          "price": 94.9,
-          "listPrice": 114.9,
+          "availabilityStatus": "on_order",
           "mainImage": "skmei-1628-8.webp"
         },
         {
